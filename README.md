@@ -6,7 +6,7 @@
 
 The site for Hacky Holidays v2, a Hack Club program where you design a holiday PCB and get a grant to build it.
 
-You pick a holiday, design a board for it, and track your time with [Lapse](https://lapse.hackclub.com) or a build journal. Every tracked hour is worth $5 of grant money for getting the board made: PCBs, parts and shipping. Submissions close January 26th.
+You pick a holiday, design a board for it, and track your time with [Lapse](https://lapse.hackclub.com) or a build journal. Every tracked hour is worth $5 of grant money for getting the board made: PCBs, parts and shipping. Submissions close January 6th.
 
 Live at **https://hacky-holidays-v2.vercel.app**
 
