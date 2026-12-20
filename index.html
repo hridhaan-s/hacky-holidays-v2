@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacky Holidays v2</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="description" content="Design a holiday PCB this winter. Every hour you track earns $5 of grant money to build it. A Hack Club program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Gochi+Hand&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="flag" href="https://hackclub.com"><img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club"></a>
+
+<header class="hero">
+  <div class="snow" aria-hidden="true"></div>
+  <p class="credit">Ran by Seba, Hridhaan &amp; Owais</p>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 class="wordmark">
+        <button class="board" type="button" aria-pressed="false" aria-label="Hacky Holidays v2. Flip the board over">
+          <span class="board-inner">
+            <img class="board-front" src="images/logo-raccoon.svg" alt="" width="1872" height="1128" draggable="false">
+            <span class="board-sheen" aria-hidden="true"></span>
+            <img class="board-back" src="images/logo-raccoon-back.webp" alt="" width="1200" height="714" draggable="false">
+          </span>
+        </button>
+      </h1>
+      <p class="tagline">Design a holiday PCB and earn <strong>$5</strong> an hour tracked towards building it.</p>
+      <div class="actions">
+        <a class="tag tag-red" href="/submit/">Submit your PCB</a>
+        <a class="tag" href="/guide">Read the guide</a>
+      </div>
+    </div>
+
+    <figure class="hanging">
+      <svg class="thread" aria-hidden="true"><line/></svg>
+      <img class="bob" draggable="false" src="images/boards/snowflake.webp" alt="A snowflake-shaped PCB with 48 LEDs" width="900" height="861">
+    </figure>
+  </div>
+
+  <svg class="scene" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d4f5" stop-opacity="0"/><stop offset=".6" stop-color="#c9d4f5" stop-opacity=".16"/><stop offset="1" stop-color="#c9d4f5" stop-opacity="0"/></linearGradient>
+    <clipPath id="massif"><path d="M520.0 522.0 L520.0 530.0 L525.0 522.3 L530.0 511.6 L535.0 501.5 L540.0 494.7 L545.0 487.6 L550.0 480.0 L555.0 474.6 L560.0 466.1 L565.0 461.8 L570.0 459.3 L575.0 453.0 L580.0 447.3 L585.0 441.5 L590.0 432.6 L595.0 428.1 L600.0 420.0 L603.8 410.2 L607.5 402.6 L611.2 395.7 L615.0 389.0 L618.8 382.8 L622.5 378.5 L626.2 370.6 L630.0 366.6 L633.8 361.6 L637.5 356.0 L641.2 353.4 L645.0 347.2 L648.8 343.7 L652.5 340.0 L656.2 335.5 L660.0 330.0 L663.8 327.4 L667.5 322.5 L671.2 317.4 L675.0 309.2 L678.8 307.6 L682.5 306.9 L686.2 303.2 L690.0 300.2 L693.8 292.9 L697.5 289.0 L701.2 280.7 L705.0 275.9 L708.8 270.0 L712.5 266.8 L716.2 263.8 L720.0 262.0 L725.0 249.2 L730.0 239.5 L735.0 230.2 L740.0 222.0 L745.0 215.1 L750.0 205.2 L755.0 200.7 L760.0 195.3 L765.0 186.9 L770.0 179.8 L775.0 173.4 L780.0 168.0 L785.0 163.5 L790.0 156.3 L795.0 155.1 L800.0 150.0 L802.8 149.6 L805.6 152.4 L808.4 156.0 L811.2 160.9 L814.1 164.2 L816.9 164.8 L819.7 167.2 L822.5 172.2 L825.3 175.3 L828.1 178.3 L830.9 176.6 L833.8 177.8 L836.6 180.6 L839.4 187.2 L842.2 191.7 L845.0 196.0 L848.4 203.0 L851.9 211.9 L855.3 218.0 L858.8 225.0 L862.2 229.8 L865.6 232.3 L869.1 238.5 L872.5 244.5 L875.9 246.9 L879.4 251.5 L882.8 257.4 L886.2 260.9 L889.7 266.4 L893.1 269.0 L896.6 270.7 L900.0 270.0 L903.1 272.7 L906.2 275.3 L909.4 279.3 L912.5 284.5 L915.6 282.9 L918.8 285.1 L921.9 288.0 L925.0 292.6 L928.1 295.3 L931.2 294.3 L934.4 293.5 L937.5 293.1 L940.6 298.4 L943.8 299.7 L946.9 301.7 L950.0 300.0 L953.8 292.5 L957.5 287.4 L961.2 281.8 L965.0 278.7 L968.8 277.3 L972.5 272.6 L976.2 270.0 L980.0 264.8 L983.8 262.8 L987.5 258.5 L991.2 252.7 L995.0 250.1 L998.8 248.8 L1002.5 244.2 L1006.2 241.2 L1010.0 236.0 L1013.1 238.3 L1016.2 238.3 L1019.4 241.1 L1022.5 245.2 L1025.6 250.6 L1028.8 252.3 L1031.9 253.2 L1035.0 255.0 L1038.1 258.1 L1041.2 259.3 L1044.4 257.0 L1047.5 257.2 L1050.6 255.7 L1053.8 256.9 L1056.9 261.1 L1060.0 262.0 L1063.8 267.2 L1067.5 268.6 L1071.2 270.2 L1075.0 270.5 L1078.8 274.6 L1082.5 278.3 L1086.2 281.9 L1090.0 288.4 L1093.8 290.5 L1097.5 291.5 L1101.2 289.7 L1105.0 287.8 L1108.8 292.1 L1112.5 297.0 L1116.2 300.0 L1120.0 300.0 L1123.8 295.9 L1127.5 293.5 L1131.2 291.0 L1135.0 290.6 L1138.8 289.5 L1142.5 290.3 L1146.2 289.3 L1150.0 288.8 L1153.8 285.2 L1157.5 282.7 L1161.2 276.4 L1165.0 270.5 L1168.8 270.3 L1172.5 266.9 L1176.2 264.1 L1180.0 262.0 L1184.4 260.5 L1188.8 258.7 L1193.1 255.0 L1197.5 255.0 L1201.9 251.8 L1206.2 251.1 L1210.6 247.6 L1215.0 248.0 L1219.4 243.5 L1223.8 239.1 L1228.1 237.9 L1232.5 235.0 L1236.9 229.2 L1241.2 224.9 L1245.6 219.5 L1250.0 214.0 L1253.1 215.9 L1256.2 217.3 L1259.4 220.9 L1262.5 226.4 L1265.6 227.9 L1268.8 227.3 L1271.9 229.3 L1275.0 231.3 L1278.1 236.0 L1281.2 237.3 L1284.4 238.2 L1287.5 239.5 L1290.6 241.5 L1293.8 243.6 L1296.9 244.8 L1300.0 246.0 L1303.8 249.2 L1307.5 252.6 L1311.2 257.4 L1315.0 258.7 L1318.8 264.4 L1322.5 267.1 L1326.2 271.6 L1330.0 272.6 L1333.8 276.0 L1337.5 275.8 L1341.2 278.3 L1345.0 278.1 L1348.8 278.3 L1352.5 281.4 L1356.2 285.5 L1360.0 290.0 L1365.6 289.5 L1371.2 287.6 L1376.9 290.7 L1382.5 291.4 L1388.1 293.6 L1393.8 298.5 L1399.4 300.0 L1405.0 299.7 L1410.6 304.3 L1416.2 305.8 L1421.9 313.2 L1427.5 317.0 L1433.1 321.0 L1438.8 321.5 L1444.4 325.3 L1450.0 330.0 L1450.0 343.9 L1450.0 360.6 L1450.0 373.2 L1450.0 386.3 L1450.0 396.6 L1450.0 408.1 L1450.0 417.7 L1450.0 429.7 L1450.0 440.5 L1450.0 455.2 L1450.0 466.5 L1450.0 477.5 L1450.0 488.4 L1450.0 503.3 L1450.0 516.0 L1450.0 530.0 L1450.0 522.0z"/></clipPath>
+    <clipPath id="lit"><path d="M520.0 530.0 L525.0 522.3 L530.0 511.6 L535.0 501.5 L540.0 494.7 L545.0 487.6 L550.0 480.0 L555.0 474.6 L560.0 466.1 L565.0 461.8 L570.0 459.3 L575.0 453.0 L580.0 447.3 L585.0 441.5 L590.0 432.6 L595.0 428.1 L600.0 420.0 L603.8 410.2 L607.5 402.6 L611.2 395.7 L615.0 389.0 L618.8 382.8 L622.5 378.5 L626.2 370.6 L630.0 366.6 L633.8 361.6 L637.5 356.0 L641.2 353.4 L645.0 347.2 L648.8 343.7 L652.5 340.0 L656.2 335.5 L660.0 330.0 L663.8 327.4 L667.5 322.5 L671.2 317.4 L675.0 309.2 L678.8 307.6 L682.5 306.9 L686.2 303.2 L690.0 300.2 L693.8 292.9 L697.5 289.0 L701.2 280.7 L705.0 275.9 L708.8 270.0 L712.5 266.8 L716.2 263.8 L720.0 262.0 L725.0 249.2 L730.0 239.5 L735.0 230.2 L740.0 222.0 L745.0 215.1 L750.0 205.2 L755.0 200.7 L760.0 195.3 L765.0 186.9 L770.0 179.8 L775.0 173.4 L780.0 168.0 L785.0 163.5 L790.0 156.3 L795.0 155.1 L800.0 150.0 L800.0 150.0 L800.0 150.0 L803.4 175.0 L806.9 197.3 L810.3 219.1 L813.7 236.5 L817.2 258.7 L820.6 283.1 L824.0 307.6 L827.5 336.3 L830.9 357.9 L834.3 383.0 L837.8 407.9 L841.2 433.5 L844.7 458.8 L848.1 481.2 L851.5 500.5 L855.0 522.0 L496.0 522.0 L499.0 524.0 L502.0 525.1 L505.0 523.3 L508.0 519.0 L511.0 516.8 L514.0 520.0 L517.0 526.1z"/><path d="M946.9 301.7 L950.0 300.0 L953.8 292.5 L957.5 287.4 L961.2 281.8 L965.0 278.7 L968.8 277.3 L972.5 272.6 L976.2 270.0 L980.0 264.8 L983.8 262.8 L987.5 258.5 L991.2 252.7 L995.0 250.1 L998.8 248.8 L1002.5 244.2 L1006.2 241.2 L1010.0 236.0 L1010.0 236.0 L1010.0 236.0 L1012.9 256.0 L1015.9 273.3 L1018.8 288.8 L1021.8 308.3 L1024.7 322.4 L1027.6 340.7 L1030.6 355.5 L1033.5 367.0 L1036.4 385.8 L1039.4 404.1 L1042.3 425.9 L1045.3 443.8 L1048.2 460.6 L1051.1 480.9 L1054.1 501.6 L1057.0 522.0 L922.9 522.0 L925.9 489.0 L928.9 460.0 L931.9 430.6 L934.9 406.6 L937.9 377.6 L940.9 350.9 L943.9 325.1z"/><path d="M1120.0 300.0 L1123.8 295.9 L1127.5 293.5 L1131.2 291.0 L1135.0 290.6 L1138.8 289.5 L1142.5 290.3 L1146.2 289.3 L1150.0 288.8 L1153.8 285.2 L1157.5 282.7 L1161.2 276.4 L1165.0 270.5 L1168.8 270.3 L1172.5 266.9 L1176.2 264.1 L1180.0 262.0 L1184.4 260.5 L1188.8 258.7 L1193.1 255.0 L1197.5 255.0 L1201.9 251.8 L1206.2 251.1 L1210.6 247.6 L1215.0 248.0 L1219.4 243.5 L1223.8 239.1 L1228.1 237.9 L1232.5 235.0 L1236.9 229.2 L1241.2 224.9 L1245.6 219.5 L1250.0 214.0 L1250.0 214.0 L1250.0 214.0 L1253.8 230.4 L1257.5 248.3 L1261.3 265.9 L1265.1 288.1 L1268.9 303.3 L1272.6 323.0 L1276.4 343.6 L1280.2 362.1 L1284.0 380.9 L1287.7 399.9 L1291.5 423.4 L1295.3 442.8 L1299.1 462.5 L1302.8 479.1 L1306.6 500.2 L1310.4 522.0 L1096.0 522.0 L1099.0 495.4 L1102.0 470.1 L1105.0 440.6 L1108.0 410.9 L1111.0 387.1 L1114.0 357.5 L1117.0 327.8z"/></clipPath>
+    </defs>
+    <path fill="#4c5795" d="M-10.0 522.0 L-10.0 360.0 L6.2 353.2 L22.5 343.5 L38.8 337.3 L55.0 339.4 L71.2 336.0 L87.5 335.3 L103.8 328.4 L120.0 330.0 L135.0 327.8 L150.0 327.0 L165.0 329.4 L180.0 340.2 L195.0 338.3 L210.0 337.9 L225.0 347.1 L240.0 350.0 L257.5 341.0 L275.0 329.6 L292.5 328.6 L310.0 319.0 L327.5 316.9 L345.0 316.8 L362.5 319.0 L380.0 312.0 L397.5 313.0 L415.0 318.1 L432.5 311.3 L450.0 311.5 L467.5 313.4 L485.0 319.0 L502.5 332.6 L520.0 340.0 L537.5 334.0 L555.0 325.3 L572.5 315.3 L590.0 307.8 L607.5 301.0 L625.0 302.7 L642.5 295.1 L660.0 296.0 L675.0 297.3 L690.0 300.0 L705.0 297.0 L720.0 297.6 L735.0 303.0 L750.0 309.3 L765.0 311.7 L780.0 318.0 L795.0 313.6 L810.0 314.2 L825.0 309.5 L840.0 303.4 L855.0 298.9 L870.0 287.2 L885.0 280.8 L900.0 270.0 L913.8 272.6 L927.5 282.6 L941.2 279.6 L955.0 278.2 L968.8 282.6 L982.5 293.6 L996.2 296.7 L1010.0 300.0 L1023.8 295.6 L1037.5 286.1 L1051.2 276.9 L1065.0 266.3 L1078.8 266.7 L1092.5 270.7 L1106.2 268.3 L1120.0 262.0 L1136.2 266.8 L1152.5 272.4 L1168.8 279.5 L1185.0 280.0 L1201.2 286.7 L1217.5 293.8 L1233.8 294.5 L1250.0 292.0 L1263.8 288.9 L1277.5 283.0 L1291.2 279.8 L1305.0 266.9 L1318.8 268.5 L1332.5 274.1 L1346.2 271.0 L1360.0 270.0 L1371.2 270.5 L1382.5 271.8 L1393.8 277.9 L1405.0 290.4 L1416.2 285.2 L1427.5 288.5 L1438.8 296.8 L1450.0 300.0 L1450.0 522.0z"/>
+    <path fill="#8693cc" opacity=".55" d="M626.0 318.0 L644.0 305.0 L660.0 296.0 L678.0 306.0 L696.0 320.0 L674.0 314.0 L664.0 326.0 L652.0 313.0zM866.0 292.0 L884.0 279.0 L900.0 270.0 L918.0 280.0 L936.0 294.0 L914.0 288.0 L904.0 300.0 L892.0 287.0zM1086.0 284.0 L1104.0 271.0 L1120.0 262.0 L1138.0 272.0 L1156.0 286.0 L1134.0 280.0 L1124.0 292.0 L1112.0 279.0zM1216.0 314.0 L1234.0 301.0 L1250.0 292.0 L1268.0 302.0 L1286.0 316.0 L1264.0 310.0 L1254.0 322.0 L1242.0 309.0zM1326.0 292.0 L1344.0 279.0 L1360.0 270.0 L1378.0 280.0 L1396.0 294.0 L1374.0 288.0 L1364.0 300.0 L1352.0 287.0z"/>
+    <rect y="300" width="1440" height="90" fill="url(#mist)"/>
+    <path fill="#4d5896" d="M520.0 522.0 L520.0 530.0 L525.0 522.3 L530.0 511.6 L535.0 501.5 L540.0 494.7 L545.0 487.6 L550.0 480.0 L555.0 474.6 L560.0 466.1 L565.0 461.8 L570.0 459.3 L575.0 453.0 L580.0 447.3 L585.0 441.5 L590.0 432.6 L595.0 428.1 L600.0 420.0 L603.8 410.2 L607.5 402.6 L611.2 395.7 L615.0 389.0 L618.8 382.8 L622.5 378.5 L626.2 370.6 L630.0 366.6 L633.8 361.6 L637.5 356.0 L641.2 353.4 L645.0 347.2 L648.8 343.7 L652.5 340.0 L656.2 335.5 L660.0 330.0 L663.8 327.4 L667.5 322.5 L671.2 317.4 L675.0 309.2 L678.8 307.6 L682.5 306.9 L686.2 303.2 L690.0 300.2 L693.8 292.9 L697.5 289.0 L701.2 280.7 L705.0 275.9 L708.8 270.0 L712.5 266.8 L716.2 263.8 L720.0 262.0 L725.0 249.2 L730.0 239.5 L735.0 230.2 L740.0 222.0 L745.0 215.1 L750.0 205.2 L755.0 200.7 L760.0 195.3 L765.0 186.9 L770.0 179.8 L775.0 173.4 L780.0 168.0 L785.0 163.5 L790.0 156.3 L795.0 155.1 L800.0 150.0 L802.8 149.6 L805.6 152.4 L808.4 156.0 L811.2 160.9 L814.1 164.2 L816.9 164.8 L819.7 167.2 L822.5 172.2 L825.3 175.3 L828.1 178.3 L830.9 176.6 L833.8 177.8 L836.6 180.6 L839.4 187.2 L842.2 191.7 L845.0 196.0 L848.4 203.0 L851.9 211.9 L855.3 218.0 L858.8 225.0 L862.2 229.8 L865.6 232.3 L869.1 238.5 L872.5 244.5 L875.9 246.9 L879.4 251.5 L882.8 257.4 L886.2 260.9 L889.7 266.4 L893.1 269.0 L896.6 270.7 L900.0 270.0 L903.1 272.7 L906.2 275.3 L909.4 279.3 L912.5 284.5 L915.6 282.9 L918.8 285.1 L921.9 288.0 L925.0 292.6 L928.1 295.3 L931.2 294.3 L934.4 293.5 L937.5 293.1 L940.6 298.4 L943.8 299.7 L946.9 301.7 L950.0 300.0 L953.8 292.5 L957.5 287.4 L961.2 281.8 L965.0 278.7 L968.8 277.3 L972.5 272.6 L976.2 270.0 L980.0 264.8 L983.8 262.8 L987.5 258.5 L991.2 252.7 L995.0 250.1 L998.8 248.8 L1002.5 244.2 L1006.2 241.2 L1010.0 236.0 L1013.1 238.3 L1016.2 238.3 L1019.4 241.1 L1022.5 245.2 L1025.6 250.6 L1028.8 252.3 L1031.9 253.2 L1035.0 255.0 L1038.1 258.1 L1041.2 259.3 L1044.4 257.0 L1047.5 257.2 L1050.6 255.7 L1053.8 256.9 L1056.9 261.1 L1060.0 262.0 L1063.8 267.2 L1067.5 268.6 L1071.2 270.2 L1075.0 270.5 L1078.8 274.6 L1082.5 278.3 L1086.2 281.9 L1090.0 288.4 L1093.8 290.5 L1097.5 291.5 L1101.2 289.7 L1105.0 287.8 L1108.8 292.1 L1112.5 297.0 L1116.2 300.0 L1120.0 300.0 L1123.8 295.9 L1127.5 293.5 L1131.2 291.0 L1135.0 290.6 L1138.8 289.5 L1142.5 290.3 L1146.2 289.3 L1150.0 288.8 L1153.8 285.2 L1157.5 282.7 L1161.2 276.4 L1165.0 270.5 L1168.8 270.3 L1172.5 266.9 L1176.2 264.1 L1180.0 262.0 L1184.4 260.5 L1188.8 258.7 L1193.1 255.0 L1197.5 255.0 L1201.9 251.8 L1206.2 251.1 L1210.6 247.6 L1215.0 248.0 L1219.4 243.5 L1223.8 239.1 L1228.1 237.9 L1232.5 235.0 L1236.9 229.2 L1241.2 224.9 L1245.6 219.5 L1250.0 214.0 L1253.1 215.9 L1256.2 217.3 L1259.4 220.9 L1262.5 226.4 L1265.6 227.9 L1268.8 227.3 L1271.9 229.3 L1275.0 231.3 L1278.1 236.0 L1281.2 237.3 L1284.4 238.2 L1287.5 239.5 L1290.6 241.5 L1293.8 243.6 L1296.9 244.8 L1300.0 246.0 L1303.8 249.2 L1307.5 252.6 L1311.2 257.4 L1315.0 258.7 L1318.8 264.4 L1322.5 267.1 L1326.2 271.6 L1330.0 272.6 L1333.8 276.0 L1337.5 275.8 L1341.2 278.3 L1345.0 278.1 L1348.8 278.3 L1352.5 281.4 L1356.2 285.5 L1360.0 290.0 L1365.6 289.5 L1371.2 287.6 L1376.9 290.7 L1382.5 291.4 L1388.1 293.6 L1393.8 298.5 L1399.4 300.0 L1405.0 299.7 L1410.6 304.3 L1416.2 305.8 L1421.9 313.2 L1427.5 317.0 L1433.1 321.0 L1438.8 321.5 L1444.4 325.3 L1450.0 330.0 L1450.0 343.9 L1450.0 360.6 L1450.0 373.2 L1450.0 386.3 L1450.0 396.6 L1450.0 408.1 L1450.0 417.7 L1450.0 429.7 L1450.0 440.5 L1450.0 455.2 L1450.0 466.5 L1450.0 477.5 L1450.0 488.4 L1450.0 503.3 L1450.0 516.0 L1450.0 530.0 L1450.0 522.0z"/>
+    <g clip-path="url(#lit)"><path fill="#7b89c7" d="M0 0h1440v520H0z"/></g>
+    <g clip-path="url(#massif)"><path fill="#a7b3e2" d="M660.0 0.0 L660.0 331.0 L684.1 319.8 L692.6 298.8 L705.2 296.7 L713.0 272.9 L724.6 294.9 L735.3 240.2 L750.2 254.8 L757.3 214.8 L772.5 262.2 L782.4 182.3 L811.7 234.8 L817.7 185.1 L837.2 289.6 L846.7 207.9 L862.0 267.5 L868.3 243.9 L884.4 287.7 L894.1 279.7 L917.2 298.2 L926.0 296.1 L940.0 298.3 L940.0 0.0zM955.0 0.0 L955.0 291.8 L979.5 307.9 L991.3 267.7 L1013.9 298.2 L1020.9 257.9 L1040.9 300.8 L1052.7 265.9 L1080.6 288.6 L1088.2 287.1 L1100.0 291.3 L1100.0 0.0zM1150.0 0.0 L1150.0 289.8 L1162.1 282.4 L1172.5 271.3 L1196.1 296.1 L1207.7 261.7 L1227.7 281.8 L1234.2 249.9 L1249.3 259.6 L1260.4 233.2 L1285.2 284.2 L1293.8 253.3 L1317.5 285.5 L1328.0 275.3 L1341.0 286.2 L1349.1 280.9 L1359.3 290.4 L1360.0 291.0 L1360.0 0.0z"/></g>
+    <g clip-path="url(#massif)"><g clip-path="url(#lit)"><path fill="#eef2ff" d="M660.0 0.0 L660.0 331.0 L684.1 319.8 L692.6 298.8 L705.2 296.7 L713.0 272.9 L724.6 294.9 L735.3 240.2 L750.2 254.8 L757.3 214.8 L772.5 262.2 L782.4 182.3 L811.7 234.8 L817.7 185.1 L837.2 289.6 L846.7 207.9 L862.0 267.5 L868.3 243.9 L884.4 287.7 L894.1 279.7 L917.2 298.2 L926.0 296.1 L940.0 298.3 L940.0 0.0zM955.0 0.0 L955.0 291.8 L979.5 307.9 L991.3 267.7 L1013.9 298.2 L1020.9 257.9 L1040.9 300.8 L1052.7 265.9 L1080.6 288.6 L1088.2 287.1 L1100.0 291.3 L1100.0 0.0zM1150.0 0.0 L1150.0 289.8 L1162.1 282.4 L1172.5 271.3 L1196.1 296.1 L1207.7 261.7 L1227.7 281.8 L1234.2 249.9 L1249.3 259.6 L1260.4 233.2 L1285.2 284.2 L1293.8 253.3 L1317.5 285.5 L1328.0 275.3 L1341.0 286.2 L1349.1 280.9 L1359.3 290.4 L1360.0 291.0 L1360.0 0.0z"/></g></g>
+    <rect y="360" width="1440" height="70" fill="url(#mist)"/>
+    <path fill="#323d7e" d="M-10.0 522.0 L-10.0 410.0 L0.6 408.8 L11.2 407.5 L21.9 407.7 L32.5 408.1 L43.1 404.9 L53.8 404.6 L64.4 404.7 L75.0 401.6 L85.6 401.9 L96.2 398.7 L106.9 391.8 L117.5 388.8 L128.1 388.8 L138.8 386.1 L149.4 386.9 L160.0 384.0 L170.0 385.1 L180.0 382.6 L190.0 382.8 L200.0 385.3 L210.0 386.1 L220.0 389.7 L230.0 391.3 L240.0 392.8 L250.0 395.6 L260.0 395.9 L270.0 400.2 L280.0 404.4 L290.0 406.5 L300.0 407.0 L310.0 404.4 L320.0 404.0 L329.4 399.9 L338.8 399.8 L348.1 401.2 L357.5 402.6 L366.9 401.4 L376.2 401.7 L385.6 400.2 L395.0 401.5 L404.4 399.0 L413.8 393.8 L423.1 389.3 L432.5 388.7 L441.9 388.8 L451.2 386.2 L460.6 381.6 L470.0 380.0 L480.6 384.5 L491.2 390.6 L501.9 392.5 L512.5 395.4 L523.1 399.5 L533.8 399.6 L544.4 402.7 L555.0 405.2 L565.6 404.2 L576.2 405.0 L586.9 403.6 L597.5 405.8 L608.1 406.7 L618.8 405.0 L629.4 406.6 L640.0 410.0 L651.2 408.2 L662.5 406.3 L673.8 404.8 L685.0 405.9 L696.2 407.9 L707.5 406.3 L718.8 408.9 L730.0 408.5 L741.2 408.8 L752.5 405.8 L763.8 405.4 L775.0 401.3 L786.2 398.6 L797.5 394.0 L808.8 388.2 L820.0 386.0 L830.0 389.2 L840.0 391.2 L850.0 391.0 L860.0 392.6 L870.0 394.7 L880.0 393.3 L890.0 395.5 L900.0 400.6 L910.0 399.5 L920.0 400.1 L930.0 402.0 L940.0 401.9 L950.0 403.2 L960.0 406.4 L970.0 405.8 L980.0 404.0 L990.0 400.4 L1000.0 399.4 L1010.0 396.5 L1020.0 396.4 L1030.0 394.6 L1040.0 389.7 L1050.0 388.4 L1060.0 387.2 L1070.0 388.9 L1080.0 386.5 L1090.0 383.0 L1100.0 379.9 L1110.0 377.4 L1120.0 377.3 L1130.0 377.0 L1140.0 380.0 L1150.0 377.5 L1160.0 377.0 L1170.0 377.6 L1180.0 377.7 L1190.0 382.2 L1200.0 384.8 L1210.0 385.1 L1220.0 386.2 L1230.0 387.2 L1240.0 389.3 L1250.0 390.0 L1260.0 392.0 L1270.0 391.5 L1280.0 392.8 L1290.0 398.3 L1300.0 400.0 L1309.4 399.8 L1318.8 396.7 L1328.1 393.0 L1337.5 391.6 L1346.9 387.6 L1356.2 385.6 L1365.6 383.9 L1375.0 383.0 L1384.4 386.0 L1393.8 386.2 L1403.1 386.0 L1412.5 382.8 L1421.9 379.5 L1431.2 379.9 L1440.6 382.8 L1450.0 384.0 L1450.0 522.0z"/>
+    <path fill="#232b66" d="M-10.0 522.0 L-10.0 446.0 L3.1 444.6 L16.2 446.6 L29.4 446.0 L42.5 446.2 L55.6 448.7 L68.8 449.1 L81.9 449.2 L95.0 446.9 L108.1 444.3 L121.2 444.3 L134.4 443.3 L147.5 444.7 L160.6 442.2 L173.8 438.5 L186.9 436.7 L200.0 432.0 L213.8 434.9 L227.5 438.0 L241.2 439.6 L255.0 440.8 L268.8 441.8 L282.5 440.9 L296.2 442.8 L310.0 446.4 L323.8 448.1 L337.5 451.0 L351.2 451.2 L365.0 453.8 L378.8 453.1 L392.5 451.4 L406.2 452.4 L420.0 452.0 L433.8 449.2 L447.5 445.8 L461.2 442.2 L475.0 439.4 L488.8 438.1 L502.5 436.1 L516.2 434.6 L530.0 436.2 L543.8 437.1 L557.5 434.9 L571.2 434.9 L585.0 433.9 L598.8 435.5 L612.5 437.3 L626.2 435.8 L640.0 436.0 L653.8 437.9 L667.5 441.0 L681.2 440.7 L695.0 443.5 L708.8 443.5 L722.5 442.2 L736.2 441.3 L750.0 440.9 L763.8 444.1 L777.5 444.4 L791.2 444.2 L805.0 445.8 L818.8 446.4 L832.5 448.1 L846.2 451.8 L860.0 456.0 L873.8 456.2 L887.5 454.8 L901.2 452.4 L915.0 450.0 L928.8 450.8 L942.5 448.5 L956.2 449.0 L970.0 450.7 L983.8 448.2 L997.5 447.6 L1011.2 448.6 L1025.0 447.8 L1038.8 446.3 L1052.5 441.7 L1066.2 439.8 L1080.0 438.0 L1093.8 437.5 L1107.5 435.9 L1121.2 436.9 L1135.0 434.8 L1148.8 434.1 L1162.5 434.1 L1176.2 435.0 L1190.0 437.7 L1203.8 438.0 L1217.5 441.3 L1231.2 443.7 L1245.0 449.1 L1258.8 450.3 L1272.5 448.9 L1286.2 450.7 L1300.0 450.0 L1309.4 452.1 L1318.8 455.3 L1328.1 454.2 L1337.5 455.3 L1346.9 456.0 L1356.2 455.1 L1365.6 450.8 L1375.0 449.7 L1384.4 448.1 L1393.8 447.4 L1403.1 446.5 L1412.5 446.6 L1421.9 442.3 L1431.2 441.3 L1440.6 439.9 L1450.0 440.0 L1450.0 522.0z"/>
+    <path fill="#12173b" d="M-10.0 522.0 L-10.0 330.0 L-3.8 332.7 L2.5 332.2 L8.8 334.7 L15.0 339.0 L21.2 339.4 L27.5 337.7 L33.8 338.9 L40.0 338.0 L46.2 338.1 L52.5 338.4 L58.8 340.9 L65.0 344.3 L71.2 346.5 L77.5 350.7 L83.8 350.9 L90.0 352.0 L96.9 355.5 L103.8 356.9 L110.6 360.7 L117.5 362.8 L124.4 365.1 L131.2 370.6 L138.1 375.8 L145.0 383.9 L151.9 387.2 L158.8 388.8 L165.6 394.0 L172.5 396.6 L179.4 396.2 L186.2 397.3 L193.1 400.2 L200.0 400.0 L208.1 402.8 L216.2 406.8 L224.4 408.2 L232.5 411.1 L240.6 414.5 L248.8 416.2 L256.9 423.2 L265.0 427.3 L273.1 430.3 L281.2 436.4 L289.4 437.4 L297.5 440.1 L305.6 444.1 L313.8 444.9 L321.9 449.0 L330.0 450.0 L338.8 451.3 L347.5 452.6 L356.2 455.8 L365.0 456.1 L373.8 459.1 L382.5 460.0 L391.2 464.7 L400.0 467.7 L408.8 472.6 L417.5 476.7 L426.2 479.0 L435.0 482.4 L443.8 483.3 L452.5 485.1 L461.2 488.5 L470.0 490.0 L478.1 490.0 L486.2 491.8 L494.4 489.7 L502.5 490.5 L510.6 491.0 L518.8 491.2 L526.9 493.8 L535.0 497.6 L543.1 504.7 L551.2 508.6 L559.4 511.1 L567.5 515.1 L575.6 514.2 L583.8 516.0 L591.9 519.0 L600.0 522.0 L600.0 522.0z"/>
+    <path fill="#12173b" d="M840.0 522.0 L840.0 522.0 L850.0 519.0 L860.0 516.6 L870.0 516.0 L880.0 514.5 L890.0 514.3 L900.0 512.4 L910.0 511.5 L920.0 508.2 L930.0 505.9 L940.0 501.3 L950.0 499.4 L960.0 498.9 L970.0 495.5 L980.0 492.9 L990.0 490.2 L1000.0 486.0 L1009.4 479.8 L1018.8 475.8 L1028.1 473.5 L1037.5 468.7 L1046.9 465.4 L1056.2 463.3 L1065.6 459.8 L1075.0 457.0 L1084.4 455.3 L1093.8 455.5 L1103.1 455.7 L1112.5 453.9 L1121.9 452.5 L1131.2 447.9 L1140.6 442.6 L1150.0 440.0 L1158.1 440.2 L1166.2 437.7 L1174.4 432.9 L1182.5 431.3 L1190.6 425.4 L1198.8 422.1 L1206.9 417.8 L1215.0 415.5 L1223.1 415.5 L1231.2 412.7 L1239.4 410.4 L1247.5 409.0 L1255.6 405.7 L1263.8 402.7 L1271.9 396.5 L1280.0 392.0 L1285.0 391.8 L1290.0 391.0 L1295.0 393.2 L1300.0 394.7 L1305.0 391.6 L1310.0 389.4 L1315.0 387.3 L1320.0 387.6 L1325.0 384.4 L1330.0 380.6 L1335.0 379.0 L1340.0 376.5 L1345.0 372.9 L1350.0 372.5 L1355.0 371.7 L1360.0 372.0 L1365.6 368.6 L1371.2 367.3 L1376.9 367.0 L1382.5 364.8 L1388.1 363.4 L1393.8 365.0 L1399.4 363.4 L1405.0 364.6 L1410.6 363.1 L1416.2 360.7 L1421.9 357.0 L1427.5 356.1 L1433.1 354.2 L1438.8 351.0 L1444.4 350.2 L1450.0 350.0 L1450.0 522.0z"/>
+    <path fill="#12173b" d="M0 506h1440v16H0z"/>
+  </svg>
+</header>
+
+<main>
+
+  <section class="deal" id="deal">
+    <div class="deal-copy">
+      <h2>The deal</h2>
+      <p>Pick a holiday, any holiday: Christmas, Diwali, Hanukkah, New Year's, Lunar New Year, or one your family celebrates that nobody else has heard of. Design a PCB for it with LEDs, sensors, buzzers, whatever you like.</p>
+      <p>Track your design time with <a href="https://lapse.hackclub.com">Lapse</a> or a build journal, and each hour turns into <strong>$5 of grant money</strong> to get your board made: PCBs, parts and shipping.</p>
+    </div>
+    <div class="countdown" data-deadline="2027-01-26T23:59:59-05:00">
+      <p class="cd-label">Submissions close January 26th</p>
+      <div class="cd-pill" aria-hidden="true">
+        <span class="cd-dots"></span>
+        <span class="cd-time"><span class="cd-days">--</span><span class="cd-unit">d</span> <span class="cd-clock">--:--:--</span></span>
+      </div>
+      <p class="cd-sr" role="status"></p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>From idea to board</h2>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <h3>Pick your holiday</h3>
+        <p>Decide what you're celebrating and sketch what the board should do. Blink, play a tune, react to touch.</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <h3>Design the board</h3>
+        <p>Schematic, layout, art on the silkscreen. KiCad is recommended; EasyEDA works too. The <a href="/guide">guide</a> walks you through a first one.</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <h3>Track your hours</h3>
+        <p>Record your sessions with <a href="https://lapse.hackclub.com">Lapse</a> or keep a journal of what you did and for how long. That's what your grant is counted from.</p>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <h3>Submit &amp; build</h3>
+        <p>Fill in the form with your design files and your Lapse or journal. We review it and send a grant to build your board.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="boards" id="boards">
+    <div class="boards-head">
+      <h2>Cool Examples</h2>
+      <p>Boards people made in Hacky Holidays v1.</p>
+    </div>
+    <div class="line-wrap">
+      <svg class="rope" aria-hidden="true"><path class="rope-base"/><path class="rope-twist"/><g class="knots"></g></svg>
+      <ul class="ornaments">
+        <li style="--drop:30px;--tilt:-4deg;--w:220px">
+          <span class="thread"></span>
+          <a href="https://github.com/hackclub/OnBoard/tree/main/projects/Shuchir%20-%20Snowglobe"><img src="images/boards/snowglobe.webp" alt="Snowglobe PCB with snowflake silkscreen and 2024 printed on it" loading="lazy" width="790" height="900"></a>
+          <p>Snowglobe<br><span>Shuchir Jain</span></p>
+        </li>
+        <li style="--drop:90px;--tilt:3deg;--w:150px">
+          <span class="thread"></span>
+          <a href="https://github.com/hackclub/OnBoard/tree/main/projects/TreeLights"><img src="images/boards/treelights.webp" alt="Christmas tree shaped PCB with nine LEDs" loading="lazy" width="593" height="900"></a>
+          <p>Tree Lights<br><span>Pere Gomila</span></p>
+        </li>
+        <li style="--drop:10px;--tilt:-2deg;--w:300px">
+          <span class="thread"></span>
+          <a href="https://github.com/hackclub/OnBoard/tree/main/projects/cyrilli-hacky-holidays"><img src="images/boards/train.webp" alt="Rectangular PCB with a high speed train drawn in silkscreen" loading="lazy" width="900" height="589"></a>
+          <p>CR400BF train<br><span>Cyril Li</span></p>
+        </li>
+        <li style="--drop:60px;--tilt:5deg;--w:64px">
+          <span class="thread"></span>
+          <a href="https://github.com/hackclub/OnBoard/tree/main/projects/lightsaber-ornament"><img src="images/boards/lightsaber.webp" alt="Long thin lightsaber PCB with LEDs down the blade" loading="lazy" width="212" height="900"></a>
+          <p>Lightsaber<br><span>Kaitlyn Zee</span></p>
+        </li>
+        <li style="--drop:20px;--tilt:-5deg;--w:200px">
+          <span class="thread"></span>
+          <a href="https://github.com/hackclub/OnBoard/tree/main/projects/HackHolidays_Snowman"><img src="images/boards/snowman.webp" alt="Snowman shaped PCB with a battery holder" loading="lazy" width="821" height="900"></a>
+          <p>Snowman<br><span>Aiden Paul</span></p>
+        </li>
+      </ul>
+    </div>
+    <p class="more">More in the <a href="https://github.com/hackclub/OnBoard/tree/main/projects">OnBoard projects folder</a>, and a whole lot of PCB guides on <a href="https://jams.hackclub.com/tag/pcb">Hack Club Jams</a>.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <div class="qa">
+      <details>
+        <summary>Who can take part?</summary>
+        <p>Any teenager, anywhere in the world, 18 or under.</p>
+      </details>
+      <details>
+        <summary>Do I need to know electronics already?</summary>
+        <p>No. The <a href="/guide">guide</a> takes you from an empty KiCad project to a working board with LEDs and a microcontroller. If you get stuck, ask in <a href="https://hackclub.slack.com/archives/C083SK3G5D3">#hacky-holidays</a>.</p>
+      </details>
+      <details>
+        <summary>How is my grant worked out?</summary>
+        <p>$5 for every hour of design time you tracked with Lapse or wrote up in your journal. Hours we can't see in either don't count, so start tracking before you start designing.</p>
+      </details>
+      <details>
+        <summary>What can the grant pay for?</summary>
+        <p>Building the board you designed: getting the PCBs made, the parts that go on them and shipping.</p>
+      </details>
+      <details>
+        <summary>Which programs can I use?</summary>
+        <p>KiCad and EasyEDA are both fine. We recommend KiCad, since the guide uses it.</p>
+      </details>
+      <details>
+        <summary>Can I also apply for the OnBoard grant?</summary>
+        <p>Yes, but you can't get two grants for the same PCB design.</p>
+      </details>
+      <details>
+        <summary>When's the deadline?</summary>
+        <p>January 26th. Submit earlier if you want your board to arrive before the holidays.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="submit" id="submit">
+    <h2>Ready to wrap it up?</h2>
+    <p>Send us your design files and your Lapse or journal, and we'll fund the build.</p>
+    <a class="tag tag-red tag-big" href="/submit/">Open the submission form</a>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <nav aria-label="Elsewhere">
+    <a href="https://hackclub.com">Hack Club</a>
+    <a href="https://hackclub.slack.com/archives/C083SK3G5D3">#hacky-holidays</a>
+    <a href="https://hackclub.com/privacy-and-terms#hack-club-standard-terms-and-conditions">terms</a>
+    <a href="https://hackclub.com/privacy-and-terms#hack-club-privacy-notice">privacy</a>
+    <a href="https://forms.hackclub.com/bounty">fulfillment bounty</a>
+  </nav>
+  <p class="foot-note">The hanging snowflake up top is by Mohid, built in Hacky Holidays v1.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

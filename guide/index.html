@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Hacky Holidays v2</title>
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="description" content="Make your own PCB holiday decoration: choose your parts, design the PCB in KiCad and program it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Gochi+Hand&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="guide-page">
+
+<a class="flag" href="https://hackclub.com"><img src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club"></a>
+
+<div class="guide-wrap">
+  <nav class="guide-toc" aria-label="On this page">
+    <a href="#parts"><span class="toc-n">1</span>Choosing your parts</a>
+    <a href="#design"><span class="toc-n">2</span>Designing your PCB</a>
+    <a class="toc-sub" href="#footprints">Importing footprints</a>
+    <a class="toc-sub" href="#leds">Note on LEDs</a>
+    <a class="toc-sub" href="#wiring">Wiring</a>
+    <a href="#program"><span class="toc-n">3</span>Programming your PCB</a>
+    <a href="#submit">Submissions &amp; manufacturing</a>
+    <a href="#more">More</a>
+  </nav>
+
+  <main class="guide-body">
+
+    <header class="guide-top">
+      <a class="guide-home" href="../"><img src="../images/logo-raccoon.svg" alt="Hacky Holidays v2 home" width="1872" height="1128"></a>
+      <h1>Hacky Holidays Guide</h1>
+      <p class="guide-lede">Hacky Holidays is a limited-time YSWS event for making your own PCB tree decorations! There are <strong>3</strong> major steps in making a successful decoration:</p>
+      <ol class="guide-map">
+        <li><a href="#parts">Choosing your Parts</a></li>
+        <li><a href="#design">Designing your PCB</a></li>
+        <li><a href="#program">Programming your PCB</a></li>
+      </ol>
+      <p class="callout callout-warn">This guide serves as a learning tool to help you get started. If you submit the guide PCB you will not be accepted!</p>
+    </header>
+
+
+    <section id="parts">
+      <h2><span class="g-num">1</span>Choosing Your Parts</h2>
+      <p>When choosing your parts, think about the function of each component, and try to wither out unneeded components. Unneeded components can reduce your decoration’s battery life!</p>
+      <p>Parts covered in the guide:</p>
+      <ul class="guide-parts">
+        <li>Neopixels (4 pin)</li>
+        <li>Xiao ESP32C3</li>
+        <li>Battery Holder</li>
+        <li>resistors/diodes</li>
+      </ul>
+      <p>If you want to add any components <strong>not</strong> on the approved list, ask one of the organizers in <a href="https://hackclub.slack.com/archives/C083SK3G5D3">#hacky-holidays</a>!</p>
+    </section>
+
+    <section id="design">
+      <h2><span class="g-num">2</span>Designing your PCB</h2>
+      <p>For this guide, we are going to be using KiCad, so if you are using a different tool your steps might be a bit different!</p>
+      <p>First, open up KiCad, and go to <code>File → New Project…</code> and name it whatever you want! Just make sure you name it something you remember so you can come back to it!</p>
+      <figure class="shot shot-small"><img src="../images/guide/new-project.png" alt="KiCad's New Project dialog" width="398" height="124" loading="lazy"></figure>
+      <p>Then Click on the <strong>Schematic Editor</strong> Button. It will take you to a blank page where you will start designing your PCB!</p>
+      <figure class="shot shot-small"><img src="../images/guide/schematic-button.png" alt="The Schematic Editor button in KiCad" width="229" height="62" loading="lazy"></figure>
+
+      <h3 id="footprints">Importing Footprints</h3>
+      <p>The first thing we’ll need to do is import the Xiao ESP32C3 into KiCad. First, download <a href="https://github.com/Seeed-Studio/OPL_Kicad_Library/blob/master/Seeed%20Studio%20XIAO%20Series%20Library/XIAO-ESP32S3-SMD.kicad_mod">this file</a>, and drag it into your project folder. Go to your KiCad project menu, and open up the footprint editor. Click <code>File → Import → Footprint</code>, and select the Xiao ESP32C3. Save it using <kbd>ctrl</kbd> + <kbd>S</kbd>. It’ll ask you to select a library to put it in, click new library and name it something like xiao(.pretty).</p>
+      <p>Next, download <a href="https://github.com/Seeed-Studio/OPL_Kicad_Library/blob/master/Seeed%20Studio%20XIAO%20Series%20Library/Seeed_Studio_XIAO_Series.kicad_sym">this file</a>, and put it in your .pretty folder. Open up the schematic editor, click <code>Preferences → Manage Symbol Libraries → Add Existing Library to Table</code> (Folder Icon) → File you just downloaded.</p>
+      <p>Once you are in, press the <kbd>A</kbd> key on your keyboard. This should open up a menu where you can add components. Search for the following and add them to your schematic:</p>
+      <ul class="guide-parts">
+        <li>XIAO-ESP32-C3-SMD <span class="qty">x1</span></li>
+        <li>WS2813B <span class="qty">x6</span></li>
+        <li>Battery Cell <span class="qty">x2</span></li>
+        <li>Diode <span class="qty">x2</span></li>
+      </ul>
+
+      <aside class="callout" id="leds">
+        <h3>Note on LEDs:</h3>
+        <p>We are using daisy-chainable neopixels. This means that we can link all of the LEDs in series, and then control all of them through a PWM signal from our board. This helps us save a lot on pins and allow for the addition of more LEDs!</p>
+        <figure class="shot shot-small shot-cap"><img src="../images/guide/neopixel-chain.png" alt="The WS2813C LED symbol with its DIN, DO, VCC, GND, BIN and BO pins" width="572" height="502" loading="lazy"></figure>
+      </aside>
+
+      <p>Now that we have all of our components on our schematic, it should look something like this:</p>
+      <figure class="shot"><img src="../images/guide/schematic-parts.png" alt="A schematic with two battery cells, two diodes, six WS2813 LEDs and the XIAO ESP32-C3, not wired yet" width="700" height="640" loading="lazy"></figure>
+
+      <h3 id="wiring">Wiring</h3>
+      <p>Now press <kbd>W</kbd> on your keyboard, which will allow you to wire your PCB! Click on the pins and move your mouse to wire your components together. Connect your components as follows in the schematic:</p>
+      <div class="wiring">
+        <figure class="shot shot-wide"><img src="../images/guide/wiring-leds.png" alt="The six LEDs wired in a chain" width="1119" height="196" loading="lazy"><figcaption>LEDs</figcaption></figure>
+        <figure class="shot"><img src="../images/guide/wiring-xiao.png" alt="Wiring on the XIAO ESP32-C3" width="1060" height="451" loading="lazy"><figcaption>XIAO</figcaption></figure>
+        <figure class="shot"><img src="../images/guide/wiring-battery.png" alt="Battery wiring with the two cells and diodes" width="703" height="539" loading="lazy"><figcaption>Battery</figcaption></figure>
+        <figure class="shot"><img src="../images/guide/wiring-regulator.png" alt="Optional regulator and charger wiring" width="565" height="638" loading="lazy"><figcaption>Regulator and Charger (Optional)</figcaption></figure>
+      </div>
+      <p>Now that we are done <strong>wiring</strong> up the PCB, we can start <strong>designing &amp; routing</strong> it!</p>
+    </section>
+
+    <section id="program">
+      <h2><span class="g-num">3</span>Programming your PCB</h2>
+      <p>To program your PCB, use the Arduino IDE and the Neopixels library! Here is a helpful resource to help you get started: <a href="https://learn.adafruit.com/adafruit-neopixel-uberguide/arduino-library-use">learn.adafruit.com/adafruit-neopixel-uberguide/arduino-library-use</a></p>
+      <p>To simulate your code, you can use <a href="https://wokwi.com/projects/new/esp32-c3">Wokwi</a>.</p>
+    </section>
+
+    <section id="submit">
+      <h2>Submissions &amp; Manufacturing</h2>
+      <p>Once you are ready to submit, create a PR in <a href="https://github.com/hackclub/onboard"><strong>OnBoard</strong></a> with the Hacky-Holidays tag and submit your PR to this form!</p>
+      <p>PRs must include multiple things:</p>
+      <ol class="guide-must">
+        <li>Schematic of your Board</li>
+        <li>Link to Wokwi with the board working</li>
+      </ol>
+      <p>Once your PR gets approved and you are ready to order, we will order the PCB for you and ship it to your address!</p>
+    </section>
+
+    <section id="more" class="guide-more">
+      <h2>More</h2>
+      <ul>
+        <li><a href="https://www.notion.so/General-Info-153a1dc89099809d86c0fda32bbf66a9?pvs=21">General Info</a></li>
+        <li><a href="https://www.notion.so/How-to-wire-up-your-LEDs-154a1dc890998077b10aecd282861452?pvs=21">How to wire up your LEDs</a></li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <nav aria-label="Elsewhere">
+    <a href="../">Hacky Holidays v2</a>
+    <a href="https://hackclub.com">Hack Club</a>
+    <a href="https://hackclub.slack.com/archives/C083SK3G5D3">#hacky-holidays</a>
+    <a href="https://hackclub.com/privacy-and-terms#hack-club-standard-terms-and-conditions">terms</a>
+    <a href="https://hackclub.com/privacy-and-terms#hack-club-privacy-notice">privacy</a>
+  </nav>
+</footer>
+
+<script src="guide.js"></script>
+</body>
+</html>

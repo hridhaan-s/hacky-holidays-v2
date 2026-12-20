@@ -1,0 +1,225 @@
+const snow = document.querySelector(".snow");
+
+if (snow && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (let i = 0; i < 30; i++) {
+    const flake = document.createElement("i");
+    const size = 3 + Math.random() * 6;
+    flake.style.width = flake.style.height = size + "px";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.setProperty("--drift", Math.random() * 80 - 40 + "px");
+    flake.style.animationDuration = 9 + Math.random() * 12 + "s";
+    flake.style.animationDelay = -Math.random() * 20 + "s";
+    snow.appendChild(flake);
+  }
+}
+
+const rope = document.querySelector(".rope");
+
+function drawRope() {
+  const wrap = rope.parentElement;
+  const width = wrap.scrollWidth;
+  const pins = [...wrap.querySelectorAll(".ornaments li")].map(li => li.offsetLeft + li.offsetWidth / 2);
+  const y = 6;
+  const points = [-20, ...pins, width + 20];
+  let d = `M${points[0]} ${y - 4}`;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+    const sag = Math.min(34, (b - a) * .14);
+    const ya = i === 1 ? y - 4 : y;
+    const yb = i === points.length - 1 ? y - 4 : y;
+    d += `C${a + (b - a) * .3} ${ya + sag * 1.3} ${a + (b - a) * .7} ${yb + sag * 1.3} ${b} ${yb}`;
+  }
+  rope.setAttribute("width", width);
+  rope.setAttribute("viewBox", `0 0 ${width} 60`);
+  rope.querySelector(".rope-base").setAttribute("d", d);
+  rope.querySelector(".rope-twist").setAttribute("d", d);
+  rope.querySelector(".knots").innerHTML = pins.map(x => `<circle cx="${x}" cy="${y}" r="5"/>`).join("");
+}
+
+if (rope) {
+  drawRope();
+  addEventListener("resize", drawRope);
+  addEventListener("load", drawRope);
+}
+
+const hang = document.querySelector(".hanging");
+
+if (hang) {
+  const bob = hang.querySelector(".bob");
+  const line = hang.querySelector(".thread line");
+  const hero = document.querySelector(".hero");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const holeY = .038;
+
+  let anchor, rest, length;
+  let pos, prev, angle = 0, spin = 0;
+  let held = null;
+  let lastMove = performance.now();
+
+  function measure() {
+    const f = hang.getBoundingClientRect();
+    const h = hero.getBoundingClientRect();
+    const restX = f.width / 2;
+    const restY = bob.offsetTop + bob.offsetHeight * holeY;
+    anchor = { x: restX, y: h.top - f.top };
+    rest = { x: restX, y: restY };
+    length = restY - anchor.y;
+    if (!pos) {
+      pos = { x: rest.x + (calm ? 0 : 18), y: rest.y };
+      prev = { ...pos };
+    }
+  }
+
+  function step() {
+    const now = performance.now();
+    if (held) {
+      prev = { ...pos };
+      pos = { x: held.x, y: held.y };
+    } else {
+      const vx = (pos.x - prev.x) * .992;
+      const vy = (pos.y - prev.y) * .992;
+      prev = { ...pos };
+      pos.x += vx;
+      pos.y += vy + .55;
+      if (!calm && now - lastMove > 2500) pos.x += Math.sin(now / 1700) * .04;
+    }
+
+    const dx = pos.x - anchor.x;
+    const dy = pos.y - anchor.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > length) {
+      pos.x = anchor.x + dx / dist * length;
+      pos.y = anchor.y + dy / dist * length;
+    }
+
+    const target = -Math.atan2(pos.x - anchor.x, pos.y - anchor.y);
+    if (dist >= length - .5) {
+      let diff = target - angle;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      spin += diff * .18;
+    }
+    spin *= .82;
+    angle += spin;
+
+    line.setAttribute("x1", anchor.x);
+    line.setAttribute("y1", anchor.y);
+    line.setAttribute("x2", pos.x);
+    line.setAttribute("y2", pos.y);
+    bob.style.transform = `translate(${pos.x - rest.x}px, ${pos.y - rest.y}px) rotate(${angle}rad)`;
+    requestAnimationFrame(step);
+  }
+
+  let grab = { x: 0, y: 0 };
+
+  bob.addEventListener("pointerdown", e => {
+    const f = hang.getBoundingClientRect();
+    grab = { x: e.clientX - f.left - pos.x, y: e.clientY - f.top - pos.y };
+    held = { x: pos.x, y: pos.y };
+    bob.classList.add("held");
+    try { bob.setPointerCapture(e.pointerId); } catch {}
+  });
+
+  bob.addEventListener("pointermove", e => {
+    if (!held) return;
+    const f = hang.getBoundingClientRect();
+    held = { x: e.clientX - f.left - grab.x, y: e.clientY - f.top - grab.y };
+    lastMove = performance.now();
+  });
+
+  const drop = () => {
+    held = null;
+    bob.classList.remove("held");
+    lastMove = performance.now();
+  };
+  bob.addEventListener("pointerup", drop);
+  bob.addEventListener("pointercancel", drop);
+
+  const start = () => {
+    measure();
+    requestAnimationFrame(step);
+  };
+  if (bob.complete) start(); else bob.addEventListener("load", start);
+  addEventListener("resize", () => {
+    pos = null;
+    measure();
+  });
+}
+
+const board = document.querySelector(".board");
+if (board) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const inner = board.querySelector(".board-inner");
+
+  board.addEventListener("click", () => {
+    const flipped = board.getAttribute("aria-pressed") === "true";
+    board.setAttribute("aria-pressed", String(!flipped));
+  });
+
+  if (fine && !calm) {
+    board.addEventListener("pointermove", (e) => {
+      const r = inner.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      board.classList.add("is-tilting");
+      board.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
+      board.style.setProperty("--rx", `${(0.5 - y) * 16}deg`);
+      board.style.setProperty("--mx", `${x * 100}%`);
+      board.style.setProperty("--my", `${y * 100}%`);
+    });
+    board.addEventListener("pointerleave", () => {
+      board.classList.remove("is-tilting");
+      board.style.setProperty("--rx", "0deg");
+      board.style.setProperty("--ry", "0deg");
+    });
+  }
+}
+
+const countdown = document.querySelector(".countdown");
+if (countdown) {
+  const deadline = new Date(countdown.dataset.deadline).getTime();
+  const ring = [[0,1],[0,2],[0,3],[1,4],[2,4],[3,4],[4,3],[4,2],[4,1],[3,0],[2,0],[1,0]];
+  const corners = ["0,0", "0,4", "4,0", "4,4"];
+  const dotBox = countdown.querySelector(".cd-dots");
+  const cells = {};
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      const i = document.createElement("i");
+      if (corners.includes(`${r},${c}`)) i.className = "gap";
+      cells[`${r},${c}`] = i;
+      dotBox.append(i);
+    }
+  }
+  const ringCells = ring.map(([r, c]) => cells[`${r},${c}`]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const daysEl = countdown.querySelector(".cd-days");
+  const clockEl = countdown.querySelector(".cd-clock");
+  const sr = countdown.querySelector(".cd-sr");
+  const pad = (n) => String(n).padStart(2, "0");
+  let lastSr = "";
+
+  const tick = () => {
+    const left = Math.max(0, deadline - Date.now());
+    const s = Math.floor(left / 1000);
+    const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+    daysEl.textContent = d;
+    clockEl.textContent = `${pad(h)}:${pad(m)}:${pad(s % 60)}`;
+
+    const head = still || !left ? 0 : (12 - (s % 12)) % 12;
+    ringCells.forEach((cell, i) => {
+      const behind = (head - i + 12) % 12;
+      cell.className = left ? (behind === 0 ? "t1" : behind === 1 ? "t2" : behind === 2 ? "t3" : "") : "";
+    });
+
+    const msg = left ? `${d} days, ${h} hours and ${m} minutes left to submit.` : "Submissions are closed.";
+    if (msg !== lastSr) { sr.textContent = msg; lastSr = msg; }
+    if (!left) {
+      countdown.querySelector(".cd-label").textContent = "Submissions are closed";
+      clearInterval(timer);
+    }
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+}
