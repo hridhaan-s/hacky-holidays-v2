@@ -1,0 +1,58 @@
+<p align="center">
+  <img src="images/logo-raccoon.svg" alt="Hacky Holidays v2" width="420">
+</p>
+
+# Hacky Holidays v2
+
+The site for Hacky Holidays v2, a Hack Club program where you design a holiday PCB and get a grant to build it.
+
+You pick a holiday, design a board for it, and track your time with [Lapse](https://lapse.hackclub.com) or a build journal. Every tracked hour is worth $5 of grant money for getting the board made: PCBs, parts and shipping. Submissions close January 26th.
+
+Live at **https://hacky-holidays-v2.vercel.app**
+
+## What's here
+
+```
+index.html        the main page
+guide/            the KiCad guide (moved over from the v1 site)
+submit/           the submission form, full screen (Fillout)
+style.css         styles for every page
+script.js         the logo flip, the snowflake and the countdown
+images/           logo, favicon, guide screenshots, v1 boards
+```
+
+It's plain HTML, CSS and JS. No build step, no framework, no backend.
+
+## Running it locally
+
+Any static server works. For example:
+
+```sh
+npx live-server --port=5500
+```
+
+Then open http://127.0.0.1:5500.
+
+## Deploying
+
+It's on Vercel. From the project folder:
+
+```sh
+npx vercel deploy --prod
+```
+
+Pushing to GitHub doesn't redeploy by itself (yet).
+
+## Changing things
+
+- **Deadline:** the `data-deadline` attribute on `.countdown` in `index.html`, plus the date in the FAQ.
+- **Form:** `submit/index.html` holds the Fillout embed. Swap the `data-fillout-id` to point at a different form.
+- **Guide:** `guide/index.html`. The text is the original v1 guide, so the "Submissions & manufacturing" section still describes the old process.
+
+## Credits
+
+Run by Seba, Hridhaan & Owais.
+
+The raccoon logo was drawn in KiCad by Hridhaan. The hanging snowflake was made by Mohid in Hacky Holidays v1.
+
+A [Hack Club](https://hackclub.com) program. Questions go to [#hacky-holidays](https://hackclub.slack.com/archives/C083SK3G5D3) on Slack.
