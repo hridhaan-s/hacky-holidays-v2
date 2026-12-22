@@ -104,423 +104,164 @@ h2 {
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(to top, var(--ground), transparent 14%),
-    linear-gradient(90deg, rgba(10, 13, 38, .65) 0%, rgba(10, 13, 38, .62) 40%, transparent 49%),
-    var(--sky-top) url("images/holiday-bg.png") center / cover no-repeat;
+    linear-gradient(to top, var(--ground), transparent 10%),
+    var(--sky-top) url("images/holiday-bg.png?v=3") center / cover no-repeat;
 }
 
 .hero-inner {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: 41% 34%;
-  justify-content: space-between;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
   min-height: 56.25vw;
   padding: clamp(110px, 10vw, 170px) 5vw clamp(100px, 11vw, 200px);
 }
 
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
 .wordmark {
-  margin: 0 0 0 -14px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
   line-height: 0;
 }
 
-.board {
+.logo-3d {
   --rx: 0deg;
   --ry: 0deg;
-  --flip: 0deg;
   --mx: 50%;
   --my: 30%;
-  display: block;
-  width: min(100%, 600px);
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  perspective: 1100px;
-  touch-action: manipulation;
-  animation: board-float 5s ease-in-out infinite;
-}
-
-.board:focus-visible {
-  outline: 3px dashed var(--gold);
-  outline-offset: 10px;
-  border-radius: 24px;
-}
-
-.board-inner {
   position: relative;
   display: block;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip)));
-  transition: transform 0.7s var(--ease);
+  width: min(100%, 600px);
+  margin-top: clamp(300px, 30vw, 560px);
+  perspective: 1100px;
+  touch-action: manipulation;
+  animation: logo-float 5s ease-in-out infinite;
 }
 
-.board.is-tilting .board-inner {
-  transition: transform 0.12s linear;
-}
-
-.board-front,
-.board-back {
+.wordmark-logo {
   display: block;
   width: 100%;
   height: auto;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   user-select: none;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.7s var(--ease);
   filter: drop-shadow(0 18px 22px var(--shadow-deep));
 }
 
-.board-back {
-  position: absolute;
-  left: 0.75%;
-  top: 1.4%;
-  width: 98.5%;
-  height: 97.6%;
-  transform: rotateY(180deg);
-  filter: brightness(0.62) saturate(1.25) drop-shadow(0 18px 22px var(--shadow-deep));
+.logo-3d.is-tilting .wordmark-logo {
+  transition: transform 0.12s linear;
 }
 
-.board-sheen {
+.logo-sheen {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   background: radial-gradient(circle at var(--mx) var(--my), var(--sheen) 0, transparent 42%);
   mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 0.3s var(--ease);
-  -webkit-mask: url("images/logo-raccoon.svg") center / 100% 100% no-repeat;
-  mask: url("images/logo-raccoon.svg") center / 100% 100% no-repeat;
+  -webkit-mask: url("images/hackyholidayslogo.png?v=5") center / 100% 100% no-repeat;
+  mask: url("images/hackyholidayslogo.png?v=5") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
-.board:hover .board-sheen,
-.board.is-tilting .board-sheen {
+.logo-3d:hover .logo-sheen,
+.logo-3d.is-tilting .logo-sheen {
   opacity: 1;
 }
 
-.board[aria-pressed="true"] {
-  --flip: 180deg;
-}
-
-@keyframes board-float {
+@keyframes logo-float {
   0%, 100% { transform: translateY(0) rotate(-1deg); }
   50% { transform: translateY(-8px) rotate(1deg); }
 }
 
 .tagline {
-  text-shadow: 0 1px 3px var(--shadow-ink);
-  margin: 22px 0 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  margin: 22px auto 0;
   max-width: 32ch;
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 700;
   line-height: 1.4;
-  color: var(--cream);
+  color: var(--ink);
 }
 
-.tagline strong { color: var(--gold); }
+.tagline strong { color: var(--red); }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 22px;
+  justify-content: center;
+  gap: 14px;
   margin-top: 30px;
 }
 
-/* From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/tough-fireant-47
-   MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
+/* Hero / callout buttons */
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.5em 0.75em;
-  border-radius: 0.5em;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 22px;
   border: none;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1.1rem;
-  line-height: 1.3;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
-}
-
-.tag kbd {
-  margin: 0.25em 0.25em 0.25em 0.6em;
-  padding: 0.125em 0.5em;
-  border-radius: 0.25em;
-  font: inherit;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
 
 .tag-primary {
-  background: linear-gradient(#f2506a, #e8334c);
-  color: white;
-  box-shadow: inset 0pt 4pt 3pt -2pt #ff8597, 0pt 4pt 5pt -3pt #0009;
-  border-bottom: 2pt solid #a81a31;
-  transition: all 0.5s ease;
+  background: linear-gradient(180deg, #ff6b80, #e8334c);
+  color: #fff;
+  box-shadow: 0 4px 0 #a81a31, 0 12px 22px -12px rgba(0, 0, 0, 0.65);
 }
 
 .tag-primary:hover {
-  color: white;
-  border-bottom: 4pt solid #a81a31;
-  translate: 0pt -1pt;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #a81a31, 0 16px 24px -12px rgba(0, 0, 0, 0.7);
 }
 
 .tag-primary:active {
-  box-shadow: inset 0pt 4pt 3pt -2pt #ff8597, 0pt 4pt 5pt -3pt #0000;
-  border-bottom: 1pt solid #a81a31;
-  translate: 0pt 0pt;
-}
-
-.tag-primary kbd {
-  background-color: #f5657c;
-  box-shadow: inset 0pt -3pt 3pt -2pt #e23a55, inset 0pt 3pt 3pt -2pt #ff95a5,
-    0pt 2pt 2pt -2pt #0005, 0pt 0pt 0pt 2pt #de2f49;
+  color: #fff;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #a81a31, 0 6px 14px -10px rgba(0, 0, 0, 0.6);
 }
 
 .tag-gold {
-  background: linear-gradient(#f8c453, #f2b02f);
+  background: linear-gradient(180deg, #ffd36b, #f2b02f);
   color: var(--ink);
-  box-shadow: inset 0pt 4pt 3pt -2pt #ffdb8a, 0pt 4pt 5pt -3pt #0009;
-  border-bottom: 2pt solid #b97a0c;
-  transition: all 0.5s ease;
+  box-shadow: 0 4px 0 #b97a0c, 0 12px 22px -12px rgba(0, 0, 0, 0.65);
 }
 
 .tag-gold:hover {
   color: var(--ink);
-  border-bottom: 4pt solid #b97a0c;
-  translate: 0pt -1pt;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #b97a0c, 0 16px 24px -12px rgba(0, 0, 0, 0.7);
 }
 
 .tag-gold:active {
-  box-shadow: inset 0pt 4pt 3pt -2pt #ffdb8a, 0pt 4pt 5pt -3pt #0000;
-  border-bottom: 1pt solid #b97a0c;
-  translate: 0pt 0pt;
-}
-
-.tag-gold kbd {
-  background-color: #facb63;
-  box-shadow: inset 0pt -3pt 3pt -2pt #eba824, inset 0pt 3pt 3pt -2pt #ffe19c,
-    0pt 2pt 2pt -2pt #0005, 0pt 0pt 0pt 2pt #eea522;
+  color: var(--ink);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #b97a0c, 0 6px 14px -10px rgba(0, 0, 0, 0.6);
 }
 
 .tag:focus-visible {
   outline: 3px solid var(--cream);
   outline-offset: 3px;
-}
-
-.actions .tag-primary { font-size: 1.25rem; }
-
-@media (hover: none) {
-  .tag kbd { display: none; }
-}
-
-.hanging {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 360px);
-  margin: 0;
-  padding-top: 20px;
-  text-align: center;
-}
-
-.hanging .thread {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.hanging .thread line {
-  stroke: var(--twine);
-  stroke-width: 2;
-}
-
-.hanging .bob {
-  position: relative;
-  transform-origin: 50% 3.8%;
-  will-change: transform;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.hanging .bob::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("images/boards/snowflake-lights.svg") center / contain no-repeat;
-  pointer-events: none;
-}
-
-.hanging .bob.held { cursor: grabbing; }
-
-.hanging .bob::after { transition: opacity .3s cubic-bezier(1, 0, 1, 1); }
-body:has(.light-switch input:not(:checked)) .bob::after { opacity: 0; }
-
-.lights {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: none;
-  font-size: .9rem;
-  color: var(--mist);
-  cursor: pointer;
-}
-
-.lights:hover { color: var(--cream); }
-
-/* From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/empty-snail-69
-   MIT License, Copyright (c) Nawsome */
-.light-switch {
-  display: block;
-  zoom: .2;
-  box-sizing: content-box;
-  text-align: left;
-  background-color: black;
-  width: 150px;
-  height: 195px;
-  box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.2), 0 0 1px 2px black, inset 0 2px 2px -2px white, inset 0 0 2px 15px #47434c, inset 0 0 2px 22px black;
-  border-radius: 5px;
-  padding: 20px;
-  perspective: 700px;
-}
-
-.light-switch input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.light-switch:has(input:focus-visible) {
-  outline: 6px dashed var(--gold);
-  outline-offset: 8px;
-}
-
-.light-switch input:checked + .button {
-  transform: translateZ(20px) rotateX(25deg);
-  box-shadow: 0 -10px 20px #ff1818;
-}
-
-.light-switch input:checked + .button .light {
-  animation: switch-flicker 0.2s infinite 0.3s;
-}
-
-.light-switch input:checked + .button .shine {
-  opacity: 1;
-}
-
-.light-switch input:checked + .button .shadow {
-  opacity: 0;
-}
-
-.light-switch .button {
-  display: block;
-  transition: all 0.3s cubic-bezier(1, 0, 1, 1);
-  transform-origin: center center -20px;
-  transform: translateZ(20px) rotateX(-25deg);
-  transform-style: preserve-3d;
-  background-color: #9b0621;
-  height: 100%;
-  position: relative;
-  cursor: pointer;
-  background: linear-gradient(#980000 0%, #6f0000 30%, #6f0000 70%, #980000 100%);
-  background-repeat: no-repeat;
-}
-
-.light-switch .button::before {
-  content: "";
-  background: linear-gradient(rgba(255, 255, 255, 0.8) 10%, rgba(255, 255, 255, 0.3) 30%, #650000 75%, #320000) 50% 50%/97% 97%, #b10000;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 50px;
-  transform-origin: top;
-  transform: rotateX(-90deg);
-  position: absolute;
-  top: 0;
-}
-
-.light-switch .button::after {
-  content: "";
-  background-image: linear-gradient(#650000, #320000);
-  width: 100%;
-  height: 50px;
-  transform-origin: top;
-  transform: translateY(50px) rotateX(-90deg);
-  position: absolute;
-  bottom: 0;
-  box-shadow: 0 50px 8px 0px black, 0 80px 20px 0px rgba(0, 0, 0, 0.5);
-}
-
-.light-switch .light {
-  opacity: 0;
-  animation: switch-light-off 1s;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(#ffc97e, #ff1818 40%, transparent 70%);
-}
-
-.light-switch .dots {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(transparent 30%, rgba(101, 0, 0, 0.7) 70%);
-  background-size: 10px 10px;
-}
-
-.light-switch .characters {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(white, white) 50% 20%/5% 20%, radial-gradient(circle, transparent 50%, white 52%, white 70%, transparent 72%) 50% 80%/33% 25%;
-  background-repeat: no-repeat;
-}
-
-.light-switch .shine {
-  transition: all 0.3s cubic-bezier(1, 0, 1, 1);
-  opacity: 0.3;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(white, transparent 3%) 50% 50%/97% 97%, linear-gradient(rgba(255, 255, 255, 0.5), transparent 50%, transparent 80%, rgba(255, 255, 255, 0.5)) 50% 50%/97% 97%;
-  background-repeat: no-repeat;
-}
-
-.light-switch .shadow {
-  transition: all 0.3s cubic-bezier(1, 0, 1, 1);
-  opacity: 1;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(transparent 70%, rgba(0, 0, 0, 0.8));
-  background-repeat: no-repeat;
-}
-
-@keyframes switch-flicker {
-  0% { opacity: 1; }
-  80% { opacity: 0.8; }
-  100% { opacity: 1; }
-}
-
-@keyframes switch-light-off {
-  0% { opacity: 1; }
-  80% { opacity: 0; }
-}
-
-.hanging img {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 20px 26px var(--shadow-deep));
-}
-
-
-@keyframes sway {
-  0%, 100% { transform: rotate(2.5deg); }
-  50% { transform: rotate(-2.5deg); }
 }
 
 .snow {
@@ -908,9 +649,10 @@ main > section {
 }
 
 .tag-big {
-  font-size: 1.5rem;
   min-height: 60px;
-  padding: 14px 38px;
+  padding: 0 34px;
+  border-radius: 18px;
+  font-size: 1.4rem;
 }
 
 .foot {
@@ -935,26 +677,15 @@ main > section {
 
 .foot a:hover { color: var(--cream); }
 
-.foot-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 28px;
-  margin-top: 16px;
-  padding: 0 32px;
-}
-
-.foot-note {
-  margin: 0;
-  font-size: .9rem;
-  color: var(--mist);
-}
-
 .credit {
   position: absolute;
   z-index: 4;
-  inset: auto auto 22px 5vw;
+  inset: auto auto 22px 50%;
+  translate: -50% 0;
   margin: 0;
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
   font: 700 clamp(1rem, 1.35vw, 1.2rem)/1.3 var(--font-mono);
   color: var(--cream);
   text-shadow: 0 1px 3px var(--shadow-ink);
@@ -972,13 +703,11 @@ main > section {
   }
 
   .credit {
-    left: 6vw;
+    left: 50%;
     max-width: 88vw;
     bottom: 22px;
     text-shadow: none;
   }
-
-  .hanging, .lights { display: none; }
 
 }
 
@@ -1395,8 +1124,6 @@ body.rot .rot-stop { animation: none; }
 }
 
 body.rot { padding-bottom: 70px; }
-body.rot .board { animation: rot-dance .96s ease-in-out infinite; }
-body.rot .hanging .bob::after { animation: rot-hue 1.9s linear infinite; }
 body.rot .tag { animation: rot-wiggle .96s ease-in-out infinite; }
 body.rot .steps li, body.rot .deal-art { animation: rot-wiggle 1.92s ease-in-out infinite; }
 body.rot .steps li:nth-child(even) { animation-delay: -.96s; }
@@ -1418,13 +1145,6 @@ body.rot .steps li:nth-child(even) { animation-delay: -.96s; }
   to { translate: -50% 0; }
 }
 
-@keyframes rot-dance {
-  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
-  25% { transform: translateY(-14px) rotate(3deg) scale(1.04); }
-  50% { transform: translateY(0) rotate(4deg) scale(1); }
-  75% { transform: translateY(-14px) rotate(-3deg) scale(1.04); }
-}
-
 @keyframes rot-wiggle {
   0%, 100% { rotate: -2deg; }
   50% { rotate: 2deg; }
@@ -1435,8 +1155,7 @@ body.rot .steps li:nth-child(even) { animation-delay: -.96s; }
   .snow i { animation: none; }
   .snow { display: none; }
   .ornaments li, .tag, .steps li { transition: none; }
-  .board { animation: none; }
-  .light-switch input:checked + .button .light { animation: none; opacity: 1; }
-  .board-inner, .board.is-tilting .board-inner { transition: none; }
-  .rot-lights, .rot-sparkle, .rot-track, body.rot .board, body.rot .hanging .bob::after, body.rot .tag, body.rot .steps li, body.rot .deal-art { animation: none; }
+  .logo-3d { animation: none; }
+  .wordmark-logo { transition: none; }
+  .rot-lights, .rot-sparkle, .rot-track, body.rot .tag, body.rot .steps li, body.rot .deal-art { animation: none; }
 }

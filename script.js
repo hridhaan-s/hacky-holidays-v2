@@ -46,162 +46,23 @@ if (rope) {
   addEventListener("load", drawRope);
 }
 
-const hang = document.querySelector(".hanging");
-
-if (hang) {
-  const bob = hang.querySelector(".bob");
-  const line = hang.querySelector(".thread line");
-  const hero = document.querySelector(".hero");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const holeY = .038;
-
-  let anchor, rest, length;
-  let pos, prev, angle = 0, spin = 0;
-  let held = null;
-  let lastMove = performance.now();
-
-  function measure() {
-    const f = hang.getBoundingClientRect();
-    const h = hero.getBoundingClientRect();
-    const restX = f.width / 2;
-    const restY = bob.offsetTop + bob.offsetHeight * holeY;
-    anchor = { x: restX, y: h.top - f.top };
-    rest = { x: restX, y: restY };
-    length = restY - anchor.y;
-    if (!pos) {
-      pos = { x: rest.x + (calm ? 0 : 18), y: rest.y };
-      prev = { ...pos };
-    }
-  }
-
-  const tick = 1000 / 60;
-  let last = performance.now(), owed = 0;
-
-  let drawn = null;
-
-  function simulate(now) {
-    drawn = { x: pos.x, y: pos.y, angle };
-    if (held) {
-      prev = { ...pos };
-      pos.x += (held.x - pos.x) * .28;
-      pos.y += (held.y - pos.y) * .28;
-    } else {
-      const vx = (pos.x - prev.x) * .996;
-      const vy = (pos.y - prev.y) * .996;
-      prev = { ...pos };
-      pos.x += vx;
-      pos.y += vy + .1;
-      if (!calm && now - lastMove > 2500) pos.x += Math.sin(now / 2600) * .012;
-    }
-
-    const dx = pos.x - anchor.x;
-    const dy = pos.y - anchor.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist > length) {
-      const pull = (dist - length) * .45 / dist;
-      pos.x -= dx * pull;
-      pos.y -= dy * pull;
-    }
-
-    const target = -Math.atan2(pos.x - anchor.x, pos.y - anchor.y);
-    if (dist >= length - .5) {
-      let diff = target - angle;
-      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-      spin += diff * .035;
-    }
-    spin *= .93;
-    angle += spin;
-  }
-
-  function step() {
-    const now = performance.now();
-    owed = Math.min(owed + now - last, 100);
-    last = now;
-    while (owed >= tick) {
-      simulate(now);
-      owed -= tick;
-    }
-
-    const from = drawn || { x: pos.x, y: pos.y, angle };
-    const mix = owed / tick;
-    const x = from.x + (pos.x - from.x) * mix;
-    const y = from.y + (pos.y - from.y) * mix;
-    const turn = from.angle + (angle - from.angle) * mix;
-
-    line.setAttribute("x1", anchor.x);
-    line.setAttribute("y1", anchor.y);
-    line.setAttribute("x2", x);
-    line.setAttribute("y2", y);
-    bob.style.transform = `translate(${x - rest.x}px, ${y - rest.y}px) rotate(${turn}rad)`;
-    requestAnimationFrame(step);
-  }
-
-  let grab = { x: 0, y: 0 };
-
-  bob.addEventListener("pointerdown", e => {
-    const f = hang.getBoundingClientRect();
-    grab = { x: e.clientX - f.left - pos.x, y: e.clientY - f.top - pos.y };
-    held = { x: pos.x, y: pos.y };
-    bob.classList.add("held");
-    try { bob.setPointerCapture(e.pointerId); } catch {}
+const logo3d = document.querySelector(".logo-3d");
+if (logo3d && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  logo3d.addEventListener("pointermove", (e) => {
+    const r = logo3d.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    logo3d.classList.add("is-tilting");
+    logo3d.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
+    logo3d.style.setProperty("--rx", `${(0.5 - y) * 16}deg`);
+    logo3d.style.setProperty("--mx", `${x * 100}%`);
+    logo3d.style.setProperty("--my", `${y * 100}%`);
   });
-
-  bob.addEventListener("pointermove", e => {
-    if (!held) return;
-    const f = hang.getBoundingClientRect();
-    held = { x: e.clientX - f.left - grab.x, y: e.clientY - f.top - grab.y };
-    lastMove = performance.now();
+  logo3d.addEventListener("pointerleave", () => {
+    logo3d.classList.remove("is-tilting");
+    logo3d.style.setProperty("--rx", "0deg");
+    logo3d.style.setProperty("--ry", "0deg");
   });
-
-  const drop = () => {
-    held = null;
-    bob.classList.remove("held");
-    lastMove = performance.now();
-  };
-  bob.addEventListener("pointerup", drop);
-  bob.addEventListener("pointercancel", drop);
-
-  const start = () => {
-    measure();
-    requestAnimationFrame(step);
-  };
-  const boardImage = bob.querySelector("img");
-  if (boardImage.complete) start(); else boardImage.addEventListener("load", start);
-  addEventListener("resize", () => {
-    pos = null;
-    drawn = null;
-    measure();
-  });
-}
-
-const board = document.querySelector(".board");
-if (board) {
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const inner = board.querySelector(".board-inner");
-
-  board.addEventListener("click", () => {
-    const flipped = board.getAttribute("aria-pressed") === "true";
-    board.setAttribute("aria-pressed", String(!flipped));
-  });
-
-  if (fine && !calm) {
-    board.addEventListener("pointermove", (e) => {
-      const r = inner.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      board.classList.add("is-tilting");
-      board.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
-      board.style.setProperty("--rx", `${(0.5 - y) * 16}deg`);
-      board.style.setProperty("--mx", `${x * 100}%`);
-      board.style.setProperty("--my", `${y * 100}%`);
-    });
-    board.addEventListener("pointerleave", () => {
-      board.classList.remove("is-tilting");
-      board.style.setProperty("--rx", "0deg");
-      board.style.setProperty("--ry", "0deg");
-    });
-  }
 }
 
 const countdown = document.querySelector(".countdown");
@@ -263,11 +124,7 @@ if (how && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mot
 }
 
 addEventListener("keydown", e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-  if (e.target.closest("input, textarea, select, [contenteditable]")) return;
-  if (e.key === "Escape") return setRot(false);
-  const link = document.querySelector(`[data-key="${e.key.toLowerCase()}"]`);
-  if (link) link.click();
+  if (e.key === "Escape") setRot(false);
 });
 
 const rotToggle = document.querySelector(".rot-toggle");

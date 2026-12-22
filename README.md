@@ -18,7 +18,7 @@ guide/            the KiCad guide (moved over from the v1 site)
 guide/ornament/   the Lighting PCB Ornament guide (Advent Day 6, Hacky Holidays themed)
 submit/           the submission form, full screen (Fillout)
 style.css         styles for every page
-script.js         the logo flip, the snowflake and the countdown
+script.js         the snowflake, brain rot mode and the countdown
 images/           logo, favicon, guide screenshots, v1 boards
 ```
 
