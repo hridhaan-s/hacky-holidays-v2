@@ -180,42 +180,6 @@ a:hover { color: var(--gold-hover); }
 .toc-parts a:hover { color: var(--cream); }
 .toc-parts a.current { color: var(--gold); }
 
-/* ---------- buttons ---------- */
-.mission-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 22px;
-  background: linear-gradient(#f2506a, #e8334c);
-  border: none;
-  border-bottom: 3px solid var(--red-dark);
-  border-radius: 0.5em;
-  box-shadow: inset 0 4px 3px -2px #ff8597;
-  font-family: var(--body);
-  font-size: 20px;
-  font-weight: 800;
-  color: #fff;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: translate 0.2s ease, border-bottom-width 0.2s ease, box-shadow 0.2s ease;
-}
-.mission-button:hover {
-  color: #fff;
-  border-bottom-width: 4px;
-  translate: 0 -1px;
-}
-.mission-button.outline {
-  background: none;
-  border: 2px dashed var(--gold);
-  border-radius: 0.5em;
-  box-shadow: none;
-  color: var(--gold);
-}
-.mission-button.outline:hover {
-  color: var(--gold-hover);
-  border-color: var(--gold-hover);
-}
-
 /* ---------- overview ---------- */
 .overview { margin-top: 8px; }
 
@@ -223,28 +187,27 @@ a:hover { color: var(--gold-hover); }
   display: flex;
   align-items: flex-end;
   gap: 12px;
-  padding-left: 33px;
   margin-top: 16px;
 }
-.mission-day { /* the "Day 6" tab */
-  padding: 6px 20px 3px;
-  background: linear-gradient(#f2506a, #e8334c);
-  border: 2px solid var(--shadow-ink);
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  box-shadow: inset 0 4px 3px -2px #ff8597;
-  font-family: var(--display);
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--cream);
-}
 .mission-time {
-  padding-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 5px;
+  background: rgba(245, 183, 61, 0.12);
+  border: 2px solid rgba(245, 183, 61, 0.55);
+  border-radius: 999px;
   font-family: var(--display);
-  font-size: 24px;
+  font-size: 16px;
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
   color: var(--gold);
+}
+.mission-time::before {
+  content: "✦";
+  font-size: 0.85em;
+  color: var(--red-light);
 }
 
 .mission-card { /* night-blue card */
@@ -262,12 +225,19 @@ a:hover { color: var(--gold-hover); }
 }
 .mission-intro { flex: 1; min-width: 0; }
 .mission-card h1 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 35px;
-  line-height: 1.1;
+  font-size: clamp(2rem, 3.8vw, 2.65rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
   color: var(--cream);
+  text-wrap: balance;
+  text-shadow: 0 3px 0 var(--shadow-ink);
+}
+.mission-card .title-pop {
+  color: var(--gold);
+  text-shadow: 0 3px 0 var(--shadow-ink), 0 0 20px rgba(245, 183, 61, 0.28);
 }
 .mission-description {
   max-width: 600px;
@@ -303,9 +273,9 @@ a:hover { color: var(--gold-hover); }
   object-fit: cover;
 }
 
-.mission-row { /* expert box | requirements | buttons */
+.mission-row { /* expert box | requirements */
   display: grid;
-  grid-template-columns: 358fr 261fr 206fr;
+  grid-template-columns: 358fr 261fr;
   gap: 14px;
   margin-top: 14px;
 }
@@ -350,14 +320,6 @@ a:hover { color: var(--gold-hover); }
   font-weight: 500;
   line-height: 1.6;
 }
-
-.mission-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-.mission-actions .mission-button:first-child { flex: 1; }
-.mission-actions .mission-button.outline { height: 45px; }
 
 /* ---------- guide sections: night-blue cards ---------- */
 .guide-card {
@@ -449,19 +411,6 @@ a:hover { color: var(--gold-hover); }
 .guide th,
 .guide td { padding: 4px 10px; border: 2px solid var(--rule); color: var(--ink); }
 
-/* the "Submit your project" button at the end of the guide */
-.guide-submit {
-  display: flex;
-  justify-content: center;
-  margin-top: 28px;
-}
-.guide-submit .mission-button {
-  min-height: 54px;
-  padding: 0 28px;
-  color: #fff;   /* overrides .guide a's gold, which would vanish on the red button */
-}
-.guide-submit .mission-button:hover { color: #fff; }
-
 /* ---------- footer ---------- */
 .foot {
   max-width: 860px;
@@ -523,21 +472,15 @@ a:hover { color: var(--gold-hover); }
   .guide h3[id] { scroll-margin-top: 78px; }
 
   .mission-row { grid-template-columns: 1fr 1fr; }
-  .mission-actions { grid-column: 1 / -1; flex-direction: row; }
-  .mission-actions .mission-button { flex: 1; min-height: 52px; }
-  .mission-actions .mission-button.outline { height: auto; }
 }
 
 @media (max-width: 700px) {
   .mission-row { grid-template-columns: 1fr; }
-  .mission-actions { grid-column: auto; }
   .mission-top { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
   .mission-image { width: 120px; max-height: 140px; margin-right: 0; }
-  .mission-head { padding-left: 12px; }
-  .mission-day { padding: 5px 14px 3px; font-size: 28px; }
   .mission-time { font-size: 19px; }
   .mission-card { padding: 20px 16px 12px; }
-  .mission-card h1 { font-size: 28px; }
+  .mission-card h1 { font-size: clamp(1.75rem, 8vw, 2.2rem); }
   .mission-expert { padding: 16px 18px; }
   .flag img { width: 108px; }
   .foot { padding: 0 14px 44px; }
@@ -555,12 +498,9 @@ a:hover { color: var(--gold-hover); }
   .guide h2.section-title { font-size: 27px; }
   .guide h3 { font-size: 22px; }
   .guide h4 { font-size: 18px; }
-  .mission-actions { flex-direction: column; }
-  .mission-actions .mission-button { flex: none; width: 100%; }
-  .guide-submit .mission-button { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .back, .mission-button { transition: none; }
+  .back { transition: none; }
 }
