@@ -292,6 +292,11 @@ function showRotGate() {
 function setRot(on) {
   if (!rotGate || document.body.classList.contains("rot") === on) return;
   document.body.classList.toggle("rot", on);
+  const face = document.querySelector(".board-front");
+  if (face) {
+    face.dataset.src ||= face.getAttribute("src");
+    face.src = on ? "/images/logo-snow.webp" : face.dataset.src;
+  }
   if (!on) {
     history.replaceState(null, "", "/");
     rotParts.forEach(part => part.remove());

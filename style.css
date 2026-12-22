@@ -1380,6 +1380,13 @@ body.rot .rot-stop { animation: none; }
 }
 
 body.rot { padding-bottom: 70px; }
+body.rot .board-front, body.rot .board-sheen {
+  -webkit-mask-image: url("images/logo-snow-mask.svg");
+  mask-image: url("images/logo-snow-mask.svg");
+}
+
+body.rot .board-back { visibility: hidden; }
+
 body.rot .board { animation: rot-dance .96s ease-in-out infinite; }
 body.rot .hanging .bob::after { animation: rot-hue 1.9s linear infinite; }
 body.rot .tag { animation: rot-wiggle .96s ease-in-out infinite; }
