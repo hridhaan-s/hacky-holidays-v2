@@ -355,11 +355,17 @@ main > section {
 }
 
 .deal {
-  padding-top: 40px !important;
+  padding-top: 40px;
+  padding-bottom: clamp(40px, 5vw, 64px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: clamp(150px, 18vw, 220px) minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(32px, 6vw, 80px);
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.deal-art {
+  width: 100%;
+  height: auto;
 }
 
 .countdown { justify-self: end; }
@@ -426,56 +432,44 @@ main > section {
 
 .deal-copy p {
   max-width: 58ch;
-  margin: 0 0 16px;
+  margin: 0;
   color: var(--text-soft);
 }
 
 .deal-copy strong { color: var(--gold); }
 
-.how h2 { margin-bottom: 44px; }
+.how {
+  position: relative;
+  padding-top: 0;
+  text-align: center;
+}
+
+.how h2 {
+  position: absolute;
+  left: 50%;
+  top: 260px;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+}
 
 .steps {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 36px;
+  grid-template-columns: repeat(2, 32%);
+  justify-content: space-between;
+  align-items: center;
+  grid-template-rows: repeat(2, minmax(240px, auto));
+  row-gap: 40px;
   margin: 0;
   padding: 0;
   list-style: none;
+  background: url("images/map/branches.svg") center / 36% 78% no-repeat;
 }
 
-.steps::before {
-  content: "";
-  position: absolute;
-  left: 30px;
-  right: calc(25% - 9px);
-  top: 30px;
-  border-top: 3px dashed var(--trail);
-}
-
-.steps li { position: relative; }
-
-.num {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  margin-bottom: 20px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.9rem;
-  color: var(--ink);
-  background: var(--frost);
-  border: 4px solid var(--ink);
-  border-radius: 50%;
-  box-shadow: 0 0 0 8px var(--ground);
-}
-
-.steps li:last-child .num { background: var(--gold); }
+.steps img { width: 84px; height: 80px; }
 
 .steps h3 {
-  margin: 0 0 8px;
+  margin: 4px 0 8px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 1.4rem;
@@ -483,7 +477,8 @@ main > section {
 }
 
 .steps p {
-  margin: 0;
+  margin: auto;
+  max-width: 32ch;
   font-size: 1rem;
   color: var(--text-muted);
 }
@@ -636,7 +631,8 @@ main > section {
 }
 
 .submit {
-  padding-top: 40px !important;
+  padding-top: 40px;
+  padding-bottom: clamp(40px, 5vw, 64px);
   text-align: center;
 }
 
@@ -708,28 +704,47 @@ main > section {
 
   .hanging { display: none; }
 
-  .deal { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1080px) {
+  .deal { grid-template-columns: 27% minmax(0, 1fr); }
+  .deal-art { grid-row: span 2; }
   .countdown { justify-self: start; }
+}
 
+@media (max-width: 800px) {
+  .how h2 { position: static; transform: none; margin-bottom: 36px; }
+  .how br { display: none; }
   .steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    text-align: left;
+    background: none;
+    position: relative;
   }
-
   .steps::before {
-    left: 30px;
-    right: auto;
-    top: 30px;
-    bottom: 90px;
-    border-top: 0;
-    border-left: 3px dashed var(--trail);
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 14px;
+    border-left: 2px dashed var(--mist);
   }
-
-  .steps li { padding-left: 84px; }
-  .num { position: absolute; left: 0; top: 0; }
+  .steps li { position: relative; padding-left: 48px; }
+  .steps li::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 30px;
+    width: 28px;
+    border-top: 2px dashed var(--mist);
+  }
+  .steps li:last-child::before { bottom: 0; background: var(--ground); }
+  .steps img { width: 66px; height: 60px; }
+  .steps p { max-width: none; }
 }
 
 @media (max-width: 560px) {
+  .deal { grid-template-columns: minmax(0, 1fr); }
+  .deal-art { grid-row: auto; width: 160px; justify-self: center; }
   .cd-time { font-size: 1.7rem; }
   .flag img { width: 108px; }
   .hero-inner { padding-top: 100px; }
