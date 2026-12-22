@@ -273,9 +273,9 @@ a:hover { color: var(--gold-hover); }
   object-fit: cover;
 }
 
-.mission-row { /* expert box | requirements */
+.mission-row { /* expert box stacked above requirements */
   display: grid;
-  grid-template-columns: 358fr 261fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-top: 14px;
 }
@@ -471,11 +471,9 @@ a:hover { color: var(--gold-hover); }
   .guide-card,
   .guide h3[id] { scroll-margin-top: 78px; }
 
-  .mission-row { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 700px) {
-  .mission-row { grid-template-columns: 1fr; }
   .mission-top { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
   .mission-image { width: 120px; max-height: 140px; margin-right: 0; }
   .mission-time { font-size: 19px; }
