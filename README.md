@@ -15,6 +15,7 @@ Live at **https://hacky-holidays-v2.vercel.app**
 ```
 index.html        the main page
 guide/            the KiCad guide (moved over from the v1 site)
+guide/ornament/   the Lighting PCB Ornament guide (Advent Day 6, styled as its own page)
 submit/           the submission form, full screen (Fillout)
 style.css         styles for every page
 script.js         the logo flip, the snowflake and the countdown
@@ -48,6 +49,7 @@ Pushing to GitHub doesn't redeploy by itself (yet).
 - **Deadline:** the `data-deadline` attribute on `.countdown` in `index.html`, plus the date in the FAQ.
 - **Form:** `submit/index.html` holds the Fillout embed. Swap the `data-fillout-id` to point at a different form.
 - **Guide:** `guide/index.html`. The text is the original v1 guide, so the "Submissions & manufacturing" section still describes the old process.
+- **Ornament guide:** `guide/ornament/index.html` (text), `ornament.css` (styles), `ornament.js` (scroll highlight), with images in `guide/ornament/images/` and fonts in `guide/ornament/fonts/`. Edit the HTML directly; it's one long page with a section per `id="guide-N"`.
 
 ## Credits
 
@@ -60,5 +62,7 @@ The light switch under the snowflake is [by Nawsome on Uiverse.io](https://uiver
 The buttons are [by SelfMadeSystem on Uiverse.io](https://uiverse.io/SelfMadeSystem/tough-fireant-47), MIT License, Copyright (c) SelfMadeSystem.
 
 Brain rot mode uses [NeoDisco](https://github.com/vikingmute/neo-disco) for the disco ball (MIT License, Copyright (c) 2026 Viking Mute) and [canvas-confetti](https://github.com/catdad/canvas-confetti) for the confetti (ISC License, Copyright (c) 2020 Kiril Vatev). Both are vendored in `vendor/` with their licenses.
+
+The Lighting PCB Ornament guide is by @Taran the Idiot (Hack Club Advent, Day 6), adapted from a guide by @Tanuki.
 
 A [Hack Club](https://hackclub.com) program. Questions go to [#hacky-holidays](https://hackclub.slack.com/archives/C083SK3G5D3) on Slack.

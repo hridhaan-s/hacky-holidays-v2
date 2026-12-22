@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighting PCB Ornament Guide · Hacky Holidays v2</title>
+<link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<meta name="description" content="Make a lighting PCB ornament: an LED chaser with no microcontroller, designed in KiCad.">
+<link rel="stylesheet" href="ornament.css?v=5">
+</head>
+<body class="ornament-page">
+
+<div class="top-strip" aria-hidden="true"></div>
+
+<div class="page">
+  <!-- ===== Left navigation ===== -->
+  <aside class="sidebar">
+    <a class="back" href="../../">&larr; Hacky Holidays</a>
+    <nav class="toc" id="toc" aria-label="On this page">
+      <div class="toc-item current"><a href="#overview"><span class="toc-dot"></span><span class="toc-name">Overview</span></a></div>
+      <div class="toc-item"><a href="#guide-1"><span class="toc-num">1</span><span class="toc-name">Introduction</span></a>
+        <ul class="toc-parts"><li><a href="#part-1-1">What We Will Build</a></li><li><a href="#part-1-2">What We’ll Be Doing</a></li></ul></div>
+      <div class="toc-item"><a href="#guide-2"><span class="toc-num">2</span><span class="toc-name">Setting up time tracking</span></a></div>
+      <div class="toc-item"><a href="#guide-3"><span class="toc-num">3</span><span class="toc-name">Getting Started</span></a>
+        <ul class="toc-parts"><li><a href="#part-3-1">Set Up Accounts</a></li><li><a href="#part-3-2">Creating Your GitHub Repo</a></li><li><a href="#part-3-3">Create Your Project on KiCad</a></li></ul></div>
+      <div class="toc-item"><a href="#guide-4"><span class="toc-num">4</span><span class="toc-name">Schematic</span></a>
+        <ul class="toc-parts"><li><a href="#part-4-1">Create Your Schematic</a></li><li><a href="#part-4-2">How Do the Components Work and How Do I Connect Them?</a></li><li><a href="#part-4-3">Assigning Footprints in KiCad</a></li></ul></div>
+      <div class="toc-item"><a href="#guide-5"><span class="toc-num">5</span><span class="toc-name">Assigning the CD4017 Footprint</span></a>
+        <ul class="toc-parts"><li><a href="#part-5-1">Steps to Add the CD4017 Footprint</a></li><li><a href="#part-5-2">Assign the rest of your footprints</a></li></ul></div>
+      <div class="toc-item"><a href="#guide-6"><span class="toc-num">6</span><span class="toc-name">PCB Design</span></a>
+        <ul class="toc-parts"><li><a href="#part-6-1">Create a Printed Circuit Board (PCB)</a></li><li><a href="#part-6-2">PCB Routing</a></li><li><a href="#part-6-3">Make a hole to hang it from</a></li></ul></div>
+      <div class="toc-item"><a href="#guide-7"><span class="toc-num">7</span><span class="toc-name">Now Make it Yours</span></a>
+        <ul class="toc-parts"><li><a href="#part-7-1">Run Design Rules Check</a></li></ul></div>
+      <div class="toc-item"><a href="#guide-8"><span class="toc-num">8</span><span class="toc-name">Sharing and Ordering</span></a>
+        <ul class="toc-parts"><li><a href="#part-8-1">Upload Your Files to GitHub</a></li></ul></div>
+    </nav>
+  </aside>
+
+  <!-- ===== Main column ===== -->
+  <main class="content">
+
+    <!-- ===== Overview ===== -->
+    <section class="overview" id="overview">
+      <div class="mission-head">
+        <span class="mission-day">Day 6</span>
+        <span class="mission-time">Ornament guide</span>
+      </div>
+
+      <div class="mission-card">
+        <div class="mission-top">
+          <div class="mission-intro">
+            <h1>Make a lighting PCB Ornament!</h1>
+            <div class="mission-description">
+              <p>Day 6 is all about taking it a step further with hardware, and making a lighting PCB ornament! The guide will walk you through making an LED chaser but you can totally do anything that hangs on a tree (or keychain!), lights up, and doesn't use a microcontroller!</p>
+            </div>
+          </div>
+          <img class="mission-image" src="images/overview-hero.png" alt="A star-shaped PCB ornament with a 555 timer and LEDs" width="704" height="687">
+        </div>
+        <p class="mission-author">by <img src="images/overview-avatar.png" alt="" width="512" height="512"> @Taran the Idiot</p>
+      </div>
+
+      <div class="mission-row">
+        <div class="mission-expert">
+          <h2>Already an expert?</h2>
+          <div>
+            <p>Skip the guide and make your own advanced lighting ornament PCB! The only requirement is not using a microcontroller. Make sure to have a schematic, a routed board, a bill of materials (with prices), and a README.</p>
+          </div>
+        </div>
+        <div class="mission-reqs">
+          <h2>Requirements:</h2>
+          <ul>
+            <li>Timelapse(s) using Lapse</li>
+            <li>PCB designed in KiCad or EasyEDA</li>
+            <li>GitHub repo with your PCB source files, gerbers, a bill of materials and a README</li>
+            <li>Screenshots of your schematic &amp; board</li>
+          </ul>
+        </div>
+        <div class="mission-actions">
+          <a class="mission-button" href="#guide-1">Start the Guide -&gt;</a>
+          <a class="mission-button outline" href="/submit/">Submit your project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 1: Introduction ===== -->
+    <section class="guide-card guide" id="guide-1">
+    <h2 class="section-title">Introduction</h2>
+    <p>Guide made by @Taran the Idiot, adapted from <a target="_blank" rel="noopener" href="https://blueprint.hackclub.com/starter-projects/blinky">this</a> guide by @Tanuki</p>
+    <p>Hihi, Today we shall be making an Ornament with a pcb. For this tutorial we will be making an LED chaser but you can really do anything that seems cool and does not use a microcontroller.</p>
+    <h3 id="part-1-1">What We Will Build</h3>
+    <p>We will all build this LED chaser which blinks 10 LEDs in a variable speed sequence.</p>
+    <p><img src="images/fig-01.png" alt="image" width="400" height="711"></p>
+    <h3 id="part-1-2">What We’ll Be Doing</h3>
+    <ul>
+    <li>Set up <a target="_blank" rel="noopener" href="https://www.kicad.org/">KiCad</a></li>
+    <li>Design a Schematic</li>
+    <li>Create a Printed Circuit Board (PCB)</li>
+    <li>Making it look pretty</li>
+    <li>Shipping it in a repo</li>
+    </ul>
+    </section>
+    <!-- ===== Section 2: Setting up time tracking ===== -->
+    <section class="guide-card guide" id="guide-2">
+    <h2 class="section-title">Setting up time tracking</h2>
+    <p>Before we continue, we need to set up our time tracking! You can't submit a project without it, so we'll be using Lapse to track time spent following this guide then making your own LED Chaser Ornament afterwards. If you haven't used Lapse before, it only takes a couple clicks to set up so don't worry!</p>
+    <p>First, head to lapse.hackclub.com and sign in with Hack Club. Then, follow the steps in the annotated screenshots below:
+    <img src="images/fig-02.png" alt="" width="3000" height="1381">
+    <img src="images/fig-03.png" alt="" width="3000" height="1415">
+    <img src="images/fig-04.png" alt="" width="3000" height="1377">
+    <img src="images/fig-05.png" alt="" width="1724" height="1214"></p>
+    <p>And ta-da, you're all set up! Make sure to keep your Lapse tab open so it continues to record a timelapse of your screen as you work on your project. You can also pause or stop the recording at any time. Lapse needs to record your entire screen because KiCad uses multiple windows for different parts of the process.</p>
+    <p>When you're done with your project and stop the recording, you can "cut" parts during which you weren't working or "mask" parts where sensitive information might've been visible (if a notification from a friend popped up, for example). Once that's done, fill in the details of your timelapse and sync it to Hackatime by selecting to make a new Hackatime project for the timelapse, like in the screenshot below!</p>
+    <p><img src="images/fig-06.webp" alt="" width="1217" height="1418"></p>
+    <p>Once that's done, you're good to work on your first PCB!</p>
+    </section>
+    <!-- ===== Section 3: Getting Started ===== -->
+    <section class="guide-card guide" id="guide-3">
+    <h2 class="section-title">Getting Started</h2>
+    <h3 id="part-3-1">Set Up Accounts</h3>
+    <p>If you haven’t already, you should download <a target="_blank" rel="noopener" href="https://www.kicad.org/">KiCad</a> (or make sure you're on the latest version) and create an account on <a target="_blank" rel="noopener" href="https://github.com/">GitHub</a>. KiCad is what you will use to design the PCB and GitHub is where you will publish it.</p>
+    <h3 id="part-3-2">Creating Your GitHub Repo</h3>
+    <p>Create a repository on <a target="_blank" rel="noopener" href="https://github.com">Github.com</a> (you may need to create an account). Click on your profile picture&gt;repositories then click the green button to make it.</p>
+    <p><img src="images/fig-07.png" alt="image" width="2938" height="466"></p>
+    <p>You need to</p>
+    <ul>
+    <li><strong>Name it</strong> - I named it Christmas ornament but you can do whatever</li>
+    <li><strong>Write a nice description</strong> - this can be short (your main yap will be in the readme)</li>
+    <li><strong>Make it public</strong> - Very important, it is a bit annoying to make it public later if you start out private.</li>
+    <li><strong>Enable  a README</strong> so others can see what you made</li>
+    </ul>
+    <p><img src="images/fig-08.png" alt="image" width="1670" height="1278"></p>
+    <h3 id="part-3-3">Create Your Project on KiCad</h3>
+    <p>Create a new KiCad project by going:
+    <code>File -&gt; new project, and choosing your name/folder for the project</code>. Use the default template when it asks you about which one to use.</p>
+    <p><img src="images/fig-09.png" alt="image" width="812" height="306"></p>
+    <p>Make sure the tick box at the bottom is ticked, otherwise the pcb files will spawn in your documents folder or wherever you decided to make it.</p>
+    <p><img src="images/fig-10.png" alt="image" width="1782" height="770"></p>
+    <p>After that, double click your schematic (the kicad_sch file) to start working on your design. PCB's essentially have 2 main parts, the schematic, and the actual PCB layout.</p>
+    <p><img src="images/fig-11.png" alt="image" width="1914" height="1316"></p>
+    <p>The schematic is basically a wiring diagram that shows how everything will connect, but not exactly where the components will be placed or how thick your traces (=copper connections that carry electricity) are.</p>
+    <p>It's solely to show <em>how</em> everything is wired, but not <em>where</em> on your board.</p>
+    </section>
+    <!-- ===== Section 4: Schematic ===== -->
+    <section class="guide-card guide" id="guide-4">
+    <h2 class="section-title">Schematic</h2>
+    <h3 id="part-4-1">Create Your Schematic</h3>
+    <p>You should see something like the image below. That is the schematic editor where you will be making your circuit diagram.</p>
+    <p><img src="images/fig-12.png" alt="image" width="1000" height="543"></p>
+    <p>Here are the components we will be using:</p>
+    <p><img src="images/fig-13.png" alt="image" width="1000" height="475">
+    (IC stands for Integrated Circuit)</p>
+    <p>In a schematic, components are represented as symbols. Here are the symbols for the components above:</p>
+    <p><img src="images/fig-14.png" alt="image" width="1000" height="703"></p>
+    <p>In order to place components (aka symbols), you need to press <code>a</code> and search for a component  such as “NE555P”.</p>
+    <p><img src="images/fig-15.png" alt="image" width="1000" height="362"></p>
+    <p>Or you could press the triangle thingy here on the sidebar to do the same thing.</p>
+    <p><img src="images/fig-16.png" alt="image" width="264" height="518"></p>
+    <p>You will now need to go through and find all of your components. Luckily, we already compiled a list of everything you need to place:</p>
+    <ul>
+    <li><strong><a target="_blank" rel="noopener" href="https://www.ti.com/lit/ds/symlink/ne555.pdf">NE555P</a></strong> (this is your 555 timer IC, which is pretty famous in circuitry)</li>
+    <li><strong>4017</strong> (this is your main 4017 IC. It controls all of the LED’s flashing given an input from the 555. The specific one we will be using is the CD4017)</li>
+    <li><strong>Conn_01x02_Socket</strong> (this is your header, or little pins which you will use to power your circuit.)</li>
+    <li><strong>C_Polarized</strong> (this is an electrolytic capacitor, it only works in one direction so be careful!)</li>
+    <li><strong>C</strong> (this is a normal capacitor, it works in both directions)</li>
+    <li><strong>R</strong> (this is a resistor, we'll use ones with values of 1k ohms and 470 ohms)</li>
+    <li><strong>R_Potentiometer</strong> (this is a potentiometer otherwise, known as a variable resistor. You can use this to control the speed of the flashes)</li>
+    </ul>
+    <blockquote>
+    <p>To change values of resistors, double click the resistor, change the value, then click OK.</p>
+    </blockquote>
+    <p>You will also need to place a total of 10 LEDs below. </p>
+    <h3 id="part-4-2">How Do the Components Work and How Do I Connect Them?</h3>
+    <blockquote>
+    <p>In general, it is good practice to not wire everything directly. This makes it hard to read. Instead, use <a target="_blank" rel="noopener" href="https://www.baldengineer.com/kicad-bus-labels-and-global-labels.html">labels</a>!</p>
+    </blockquote>
+    <p>First, we know that the battery pads connect to +5v (<a target="_blank" rel="noopener" href="https://theengineeringmindset.com/what-is-voltage/">5 volts of power</a>) and gnd (ground is connected to the negative terminal of a battery or power supply, acting as the main return path for current).</p>
+    <p>Therefore, I press <code>W</code> on my keybord (for wire) and connect the mounting holes as such:</p>
+    <p><img src="images/fig-17.png" alt="" width="864" height="438"></p>
+    <p>In order to get the power tags as seen above, click on the UFO looking button on the sidebar or press "P" and then search for the tags you need.</p>
+    <p><img src="images/fig-18.png" alt="image" width="170" height="244"></p>
+    <p><strong>Now, let's take a look at the <a target="_blank" rel="noopener" href="https://www.instructables.com/555-Timer/#step6">555 timer</a>.</strong> There are three different modes:</p>
+    <ul>
+    <li><p>Monostable Mode, or One Shot, is great for creating time delays. This is almost used as a stopwatch; you press a button (trigger), and the timer turns ON for a set amount of time, then automatically turns OFF.</p>
+    </li>
+    <li><p><strong>Astable Mode produces a continuous oscillating signal. In this configuration, the 555 timer repeatedly toggles its output between high and low states, with both the frequency and pulse width adjustable. Essentially, this mode makes the timer act like a blinking light. It keeps switching ON and OFF again and again, without needing you to press anything. We will be using this mode, as it lets the LED blink at a speed we can adjust.</strong></p>
+    </li>
+    <li><p>Bistable Mode causes the 555 timer to toggle its output between high and low states depending on the state of two inputs. Essentially, it acts like a toggle switch. Foe example, you can press button A to turn the LED ON, then press button B to turn the LED off.</p>
+    </li>
+    </ul>
+    <p>This is the general schematic for Astable Mode:</p>
+    <p><img src="images/fig-19.webp" alt="F55UTLKH78T8OJF" width="800" height="533"></p>
+    <p>At the end, this is what it should look like:</p>
+    <p><img src="images/fig-20.png" alt="image" width="1116" height="988"></p>
+    <p>You can get the CLK net label by pressing "L" on your keyboard.</p>
+    <p><img src="images/fig-21.png" alt="image" width="502" height="378"></p>
+    <p>Next, lets take a look at the 4017 IO expander. Due to the lack of GPIO (input and output pins) on the 555 timer, we need a way to connect more LEDs. That's where we use these IO expanders! We will connect as follows:</p>
+    <ul>
+    <li>VDD to +5v</li>
+    <li>VSS to GND</li>
+    <li>CLK to Q from the NE555P 	(Clock input from 555 timer)</li>
+    <li>CLEN to GND (This is the clock inhibit, a control signal that pauses or freezes the operation of a digital circuit by blocking incoming clock pulses. We do not need this for this circuit. )</li>
+    <li>Reset to GND (This is the reset. When set HIGH, the counter immediately resets. )</li>
+    <li>Cout not connected (press <code>Q</code> on your keyboard, and connect it to the no-flag symbol. This would be used to connect more IO expanders, but we do not need this.)</li>
+    <li>A tag on each Q pin. (you can label these however you like, just make sure to have a number starting from 0 in it)</li>
+    </ul>
+    <p><img src="images/fig-22.png" alt="image" width="804" height="1108"></p>
+    <p>Next, connect GPIO Q0–Q9 to LEDs, and tie all of their cathodes(the side where the arrow points) together through a single 470 Ω resistor to ground. This resistor is needed to limit the current flowing through whichever LED is active at a given time. The minimum resistance can be estimated using the formula:</p>
+    <p>R = (V_supply − V_f) / I</p>
+    <p>where:</p>
+    <ul>
+    <li>V_supply = supply voltage (e.g., 5 V)</li>
+    <li>V_f = LED forward voltage (e.g., ~2 V for red, ~3 V for blue/white)</li>
+    <li>I = desired current (e.g., 5–15 mA)</li>
+    </ul>
+    <p>Power‑limiting resistors prevent excessive current that could damage the LED or the driving IC. In practice, standard resistor values such as 220 Ω, 330 Ω, or 470 Ω are commonly used depending on brightness and power budget. Lower resistance allows more current and brighter LEDs, while higher resistance reduces current, conserves power, and extends component life.</p>
+    <p><img src="images/fig-23.png" alt="image" width="400" height="946"></p>
+    <p>At the end, it should look something like this:</p>
+    <p><img src="images/fig-24.png" alt="image" width="930" height="1058"></p>
+    <p>You might be thinking, "hey why couldn't i just use wires for that, it seems way simpler to do it like that". And to that I say you are absolutely right, however once you get into more complex projects, knowing how to use tags properly becomes a life saver and lets you work a lot faster. So because of that it is better to learn now in the easy projects so the hard projects aren't as difficult.</p>
+    <h3 id="part-4-3">Assigning Footprints in KiCad</h3>
+    <p>In general, footprints can be found by checking the component’s datasheet. A quick search online usually helps.</p>
+    <p>Unfortunately, the <strong>CD4017</strong> footprint is not included in KiCad by default. Let’s fix that!</p>
+    </section>
+    <!-- ===== Section 5: Assigning the CD4017 Footprint ===== -->
+    <section class="guide-card guide" id="guide-5">
+    <h2 class="section-title">Assigning the CD4017 Footprint</h2>
+    <h3 id="part-5-1">Steps to Add the CD4017 Footprint</h3>
+    <ol>
+    <li><p><strong>Go to the Texas Instruments export site</strong>
+     <a target="_blank" rel="noopener" href="https://app.ultralibrarian.com/details/15b11d40-103f-11e9-ab3a-0a3560a4cccc/Texas-Instruments/CD4017BE">Texas Instruments CD4017BE Export Page</a></p>
+    </li>
+    <li><p><strong>Create an account</strong></p>
+    <ul>
+    <li>Sign up or log in to Ultra Librarian. (you can get a temporary email address from #temp-email on Slack for this)</li>
+    </ul>
+    </li>
+    <li><p><strong>Download the footprint</strong></p>
+    <ul>
+    <li>Click <strong>Download Now</strong></li>
+    <li>Select <strong>KiCad</strong> as the CAD format</li>
+    <li>Choose <strong>KiCad v6+</strong></li>
+    <li>Download the file</li>
+    </ul>
+    </li>
+    <li><p><strong>Import into KiCad</strong></p>
+    <ul>
+    <li>Open KiCad</li>
+    <li>Click Preferences</li>
+    <li>Click <code>Manage Footprint Libraries</code></li>
+    <li>Import! What I personally do is create a folder with all my custom imports. Find the .kicad_mod file, and put it into a .pretty folder.</li>
+    </ul>
+    </li>
+    </ol>
+    <h3 id="part-5-2">Assign the rest of your footprints</h3>
+    <p>The rest of the footprints should already be preinstalled in kicad. </p>
+    <p><img src="images/fig-25.png" alt="image" width="214" height="106"></p>
+    <p>Click on the button that shows the logo for symbols and footprints in one icon. It will pull up a page like the one below, just with stuff not filled in. Use the search bar to assign footprints to each symbol.</p>
+    <p><img src="images/fig-26.png" alt="" width="1063" height="466"></p>
+    <p>(ignore the 1x1 header, that was just there for me messing around purposes)</p>
+    <hr>
+    </section>
+    <!-- ===== Section 6: PCB Design ===== -->
+    <section class="guide-card guide" id="guide-6">
+    <h2 class="section-title">PCB Design</h2>
+    <h3 id="part-6-1">Create a Printed Circuit Board (PCB)</h3>
+    <p>To synchronize changes between your schematic and PCB layout in KiCad:</p>
+    <ul>
+    <li>Press <strong>F8</strong>
+    <em>or</em></li>
+    <li>Click the <strong>Update PCB from Schematic</strong> button (the tan and green one on the right side of your topbar)</li>
+    </ul>
+    <p><img src="images/fig-27.png" alt="image" width="348" height="190"></p>
+    <p>You can do this anytime you want to refresh the PCB with the latest schematic updates.</p>
+    <p>First, create a board outline. For this tutorial, <strong>YOU NEED TO CUSTOMIZE YOUR BOARD WITH A CUSTOM OUTLINE AND ART</strong></p>
+    <p>This is done by modifying the <code>Edge.Cuts</code> layer. To get to the edge.cuts layer, there are 2 methods:</p>
+    <ol>
+    <li>Use the appearance tab in the right sidebar</li>
+    </ol>
+    <p><img src="images/fig-28.png" alt="image" width="1106" height="1088"></p>
+    <p>Select any layer there and it will let you edit it.</p>
+    <ol start="2">
+    <li>The layer dropdown menu.</li>
+    </ol>
+    <p><img src="images/fig-29.png" alt="image" width="400" height="878"></p>
+    <p>This is my personal favorite way to access layers since it doesnt take as much screen space as the appearance tab but you can use whichever one you like.</p>
+    <p>Next you need to draw the outline. There are many ways to do this. You can either manually draw it with the given menu.</p>
+    <p>I found the default outline options limiting and wanted to create something more complex.
+    To do this, I:</p>
+    <ol>
+    <li>Took an image.</li>
+    <li>Converted the image into a DXF file using an image-to-DXF converter(<a target="_blank" rel="noopener" href="https://convertio.co/png-dxf/">like this one</a>).</li>
+    <li>Imported the DXF file into KiCad with file&gt;import&gt;graphics. Make sure that you have the layer selected as edge.cuts or else it will make it on a random layer where you dont want it.</li>
+    </ol>
+    <p><img src="images/fig-30.png" alt="image" width="894" height="728"></p>
+    <ol start="4">
+    <li>Created a 100x100 mm box as a reference. You can set the size by right clicking the rectangle after you make it and selecting properties, then set the width and height to be 100mm each</li>
+    </ol>
+    <p><img src="images/fig-31.png" alt="image" width="270" height="214"></p>
+    <ol start="5">
+    <li>Used the measuring tool to determine the correct scale.</li>
+    <li>Scaled the outline down so it fit within 100 mm.</li>
+    </ol>
+    <p>At the end, it may look something like this:</p>
+    <p><img src="images/fig-32.png" alt="image" width="1146" height="990"></p>
+    <p>(ignore the parts inside until the next step, i forgor to take a ss earlier)</p>
+    <p><strong>Make sure to always keep your board below 100x100mm! If you decide to order it, jlc will charge a lot more for boards that go over that size so you always wanna keep your boards below that size where possible</strong></p>
+    <h3 id="part-6-2">PCB Routing</h3>
+    <p>A PCB is made out of multiple layers. Our boards are “two layer” meaning that they have two layers of copper wire.</p>
+    <p>The layers include:</p>
+    <p>Top and bottom solder mask: the white ink where you can do art</p>
+    <p>Top and bottom copper layer: the layers where you make your copper wires. Since you have 2 layers, you are able to cross 2 wires over each other easily which helps with routing.</p>
+    <p>Substrate: The actual plastic (usually green) which makes up your board</p>
+    <p>Via: the tunnels which connect the top and bottom copper layers</p>
+    <p><img src="images/fig-33.png" alt="image" width="1000" height="384"></p>
+    <p>Place all of your components inside the Board Outline. Move components to shorten ratlines(the light blue lines that connect parts), and make sure to minimise the amount they cross to the best of your ability.</p>
+    <ul>
+    <li>You can use ‘r’ to rotate them</li>
+    <li>Remember to save (Control-S or  ⌘-S) often !!!!</li>
+    </ul>
+    <p>Now it's time to route the PCB! Hit X on your keyboard and hit anything with a thin blue line poking out of it. It should dim the entire screen, show you which direction you need to go with a thin blue line and highlight the destination:</p>
+    <p><img src="images/fig-34.png" alt="image" width="1000" height="673"></p>
+    <p>Join the highlighted points together. If there isn't enough space on the front side, or there is a trace already present that is blocking you, you can route on the back side by clicking B.Cu on the right toolbar. At the same time, if you want to change sides during routing, press V and a via shall be added, which will transfer your trace to the other side of the board. <strong>Wires and pads of different colors (except golden) can't be connected together directly! You must via to the other side.</strong> You can also press V when not routing a wire to toggle between the 2 layers as you route each line.</p>
+    <p><img src="images/fig-35.png" alt="image" width="1000" height="657"></p>
+    <p>Your routing is complete!</p>
+    <blockquote>
+    <p>Tip: place everything based on what shortens the blue lines, and what makes them not cross!</p>
+    </blockquote>
+    <blockquote>
+    <p>Tip 2: Use a ground plane to help with routing and to reduce noise. That's what the red and blue layers are for! Its not necessary, but looks nice and is easy to set up!</p>
+    </blockquote>
+    <p><img src="images/fig-36.png" alt="image" width="1196" height="1160"></p>
+    <h3 id="part-6-3">Make a hole to hang it from</h3>
+    <p>No ornament is complete unless you can hang it off a tree. To do that we need to make a hole. There are multiple ways to do this, however I recommend 1 of 2 ways:</p>
+    <h4>The lazy way</h4>
+    <p>This method is much easier than the second but imo it doesnt look as nice so I avoid doing it. What you do is go to the edge.cuts layers and make a circle where you want your hole to be.</p>
+    <p><img src="images/fig-37.png" alt="image" width="952" height="918"></p>
+    <h4>The cool way</h4>
+    <p>The method of adding a hole that looks nice is to first go into the footprint editor</p>
+    <p><img src="images/fig-38.png" alt="image" width="206" height="116"></p>
+    <p>Go to file&gt;new library, name it whatever you want and save it wherever you like(or if you already have your own library you can use that instead)</p>
+    <p>Then click on your library and click the new footprint button.</p>
+    <p><img src="images/fig-39.png" alt="image" width="460" height="188"></p>
+    <p>You should be put onto a page that looks something like this:</p>
+    <p><img src="images/fig-40.png" alt="image" width="2578" height="1478"></p>
+    <p>Now add a pad by clicking the yellow circle on the sidebar. A pad what we call the connection spots for each separate pin on a part.</p>
+    <p>You should now have something like this, if its not this exact pad, thats perfectly fine since we will now go through how to change it.</p>
+    <p><img src="images/fig-41.png" alt="image" width="730" height="534"></p>
+    <p>Open the properties tab and select the pad and you will see a bunch of properties come up. At this point its time for you to explore around and check out the different options on your own. You can go for a basic circle or you can do a rounded rectangle with an oblong hole(go discover what that means). Either way just make sure the pad type is a through hole or else it wont be a hole.</p>
+    <p><img src="images/fig-42.png" alt="image" width="582" height="750"></p>
+    <p>One thing to keep in mind it to keep the Size X and Size Y at least 1mm larger than the hole size. If you think it would look better in a smaller size then sure go ahead but it is something that happens unintentionally a lot. in terms of the hole size itself. Depending on how big your tree branches are, it might be better to go with smth like a 5-10mm hole and then use a piece of string to hang it. But you can go for a bigger hole if you can manage to fit it. </p>
+    <p>Once you finish the footprint, save it and rename it to something decriptive by right clicking it in the footprint selector menu on the side. For mine I chose "Hole".</p>
+    <p><img src="images/fig-43.png" alt="image" width="354" height="552"></p>
+    <p>Nex coming back to your pcb, click on the footprint placer or "A" and bring your newly made footprint to the pcb. Place it where you want and see how it looks. If it doesnt look good, you can go and edit it and try something new. There are a lot of possibilities to what you can do with it.</p>
+    </section>
+    <!-- ===== Section 7: Now Make it Yours ===== -->
+    <section class="guide-card guide" id="guide-7">
+    <h2 class="section-title">Now Make it Yours</h2>
+    <p>You may have already added some text and art to customize your board. if not, you can click “F.Silkscreen” and use the text tool. There are a bunch of fonts and other customisation options to choose from.</p>
+    <p><img src="images/fig-44.png" alt="image" width="1000" height="715"></p>
+    <p>To add art, just select the “Top Silkscreen Layer” or “Bottom Silkscreen Layer” in the sidebars. Then you use the kicad image converter to add custom art.</p>
+    <p><img src="images/fig-45.png" alt="" width="886" height="690"></p>
+    <p>To use the Image converter, just load an image and it will give you a bunch of options to play around with it. Since we only have 1 colour on our silkscreen layer, we should use the black and white option. We can then use the scale to make sure that the image is the correct size and not nearly 4x the ize of the board(like it is in the ss). You can also lay around with the b/w threshold to adjust which parts are black and which are white in the image.</p>
+    <p><img src="images/fig-46.png" alt="image" width="2934" height="1694"></p>
+    <p>Once you do that, make sure to set the export as kicad_mod and the layer to f.silkscreen.</p>
+    <p><img src="images/fig-47.png" alt="image" width="584" height="494"></p>
+    <p>Then you can copy to clipboard and paste it in to your board. Or if you want to use it in a bunch of your future boards, click export to file and it will give you a kicad footprint to use it in other designs.</p>
+    <p>Your board is now beautiful</p>
+    <p><img src="images/fig-48.png" alt="image" width="1114" height="1000"></p>
+    <p>(you might wanna put a bit more effort into your silkscreen than what i did here. I know maomao is the goat but it is probably best to have more maomao)</p>
+    <h3 id="part-7-1">Run Design Rules Check</h3>
+    <p><strong>DRC</strong> stands for Design Rules Check(its the checklist icon). This runs a script which makes sure that your board has no interference errors, no components are off the board, and no wires are intersecting. It does not however confirm that your board works.</p>
+    <p><img src="images/fig-49.png" alt="image" width="272" height="142"></p>
+    <p>Using the output, correct any errors. This can be confusing, so remember: you can always ask for help!</p>
+    <p>Here are some common errors:</p>
+    <ul>
+    <li>Track and copper errors (clearance violations, track width, annular rings)</li>
+    <li>Via errors (diameter, micro vias, blind/buried vias)</li>
+    <li>Pad and footprint errors (pad-to-pad, hole clearances)</li>
+    <li>Edge and board outline errors (copper edge clearance, silkscreen issues)</li>
+    <li>Zone errors (copper slivers, starved thermals, unconnected items)</li>
+    <li>Net and connection errors (missing connections, net conflicts)</li>
+    <li>Courtyard errors (overlaps, missing courtyards)</li>
+    </ul>
+    <p>Once your PCB passes the DRC, it is finished!</p>
+    <p>In PCB editor click View &gt; 3D Viewer to see your finished work!</p>
+    <p><img src="images/fig-50.png" alt="image" width="2568" height="1452"></p>
+    </section>
+    <!-- ===== Section 8: Sharing and Ordering ===== -->
+    <section class="guide-card guide" id="guide-8">
+    <h2 class="section-title">Sharing and Ordering</h2>
+    <h3 id="part-8-1">Upload Your Files to GitHub</h3>
+    <p>Now it is time to order your board.</p>
+    <p>Get the following files of your project:</p>
+    <ul>
+    <li>A screenshot of your 3d view <ul>
+    <li>In PCB Editor: View → 3D Viewer → Edit → Copy 3D Image.</li>
+    </ul>
+    </li>
+    <li>.kicad_pro (KiCad project file)</li>
+    <li>.kicad_sch (schematic, if you used KiCad)</li>
+    <li>.kicad_pcb (PCB, if you used KiCad)</li>
+    <li><strong>important: The price of getting your PCB manufactured, to get that, <a target="_blank" rel="noopener" href="https://advent.hackclub.com/app/mission/3/#guide-7">follow this part of day 3's guide</a></strong>, note that you shouldn't select PCBA, as your parts should be able to be assembled by hand</li>
+    <li>Your Gerber files:<ol>
+    <li>In your PCB editor do File → Fabrication Outputs → Gerbers (.gbr)</li>
+    <li>Set an output folder (e.g., a new "Gerbers" folder)</li>
+    <li>Select necessary layers (Generally already selected)</li>
+    <li>Click Plot</li>
+    <li>Click Generate Drill Files</li>
+    <li>Zip the resulting files for your manufacturer</li>
+    </ol>
+    </li>
+    </ul>
+    <p>Go back to the GitHub repo you created at the start.</p>
+    <p>Click Add File → Upload files</p>
+    <p><img src="images/fig-51.png" alt="image" width="1000" height="832"></p>
+    <p>Drag in your:</p>
+    <ul>
+    <li>.kicad_pro (KiCad project file)</li>
+    <li>.kicad_sch (schematic, if you used KiCad)</li>
+    <li>.kicad_pcb (PCB, if you used KiCad)</li>
+    <li>Gerbers</li>
+    </ul>
+    <p>(you should have downloaded all of these before)</p>
+    <p><img src="images/fig-52.png" alt="image" width="1000" height="611"></p>
+    <p>You can then click to commit your changes.</p>
+    <p>Finally, edit your ReadME</p>
+    <p><img src="images/fig-53.png" alt="image" width="2240" height="944"></p>
+    <p>Make sure it hits the following checklist:</p>
+    <ul>
+    <li>Has a 3d render of the board at the top</li>
+    <li>Includes a description of your project, as weel as the purpose it serves</li>
+    <li><strong>Include a list of the parts you used and their prices (look up their price on DigiKey), as well as the price of getting your PCB manufactured at JLCPCB</strong></li>
+    <li>Include a screenshot of the schematic and pcb files so people dont need to clone your repo to see them</li>
+    </ul>
+    <p>You can use <a target="_blank" rel="noopener" href="https://cdn.hackclub.com">hack club cdn</a> to get links for your images so that you dont clog your repo with images.</p>
+    <p>Once you do that, you should be done with the tutorial! From here I suggest trying to make it look cool with more silkscreen art. I also challenge all of you to learn how to make a solder mask cutout to use as art for your board. It adds a nice accent to your designs and also lets it have some bling.</p>
+    <p>If you want you could also try adding some more stuff to the electronics to make it unique. There are endless possibilities out there. You just gotta find them.</p>
+    <p>Once you get to a point where you think the design looks awesome, all that's left is updating your repo and submitting on Hacky Holidays!</p>
+    <p>Anyways have fun. bye for now, hope to see what you have made.</p>
+    <div class="guide-submit"><a class="mission-button" href="/submit/">Submit your project</a></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="ornament.js?v=3"></script>
+</body>
+</html>
