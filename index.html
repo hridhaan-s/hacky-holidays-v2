@@ -9,8 +9,8 @@
 <meta name="description" content="Design a holiday PCB this winter. Every hour you track earns $5 of grant money to build it. A Hack Club program.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Gochi+Hand&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=a009937b38">
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Gochi+Hand&family=Inconsolata:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=aa9863985d">
 </head>
 <body>
 
@@ -18,7 +18,6 @@
 
 <header class="hero">
   <div class="snow" aria-hidden="true"></div>
-  <p class="credit">Ran by Seba, Hridhaan &amp; Owais</p>
 
   <div class="hero-inner">
     <div class="hero-copy">
@@ -40,9 +39,12 @@
 
     <figure class="hanging">
       <svg class="thread" aria-hidden="true"><line/></svg>
-      <img class="bob" draggable="false" src="images/boards/snowflake.webp" alt="A snowflake-shaped PCB with 48 LEDs" width="900" height="861">
+      <div class="bob">
+        <img draggable="false" src="images/boards/snowflake.webp" alt="A snowflake-shaped PCB with 48 glowing LEDs" width="900" height="861">
+      </div>
     </figure>
   </div>
+  <p class="credit">ran with <span aria-label="love">&#9829;&#xFE0E;</span> by seba, hridhaan and owais!</p>
 </header>
 
 <main>
@@ -63,22 +65,23 @@
   </section>
 
   <section class="how" id="how">
-    <h2>From idea<br> to board</h2>
+    <h2>How to spend<br> your Hacky<br> Holidays</h2>
+    <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50 0 22M50 50 100 22M50 50 0 78M50 50 100 78"/></svg>
     <ol class="steps">
       <li>
-        <h3>1. Pick a holiday</h3>
+        <h3>Pick a holiday</h3>
         <p>Sketch what your board will do. A snowflake that lights up when you touch it?</p>
       </li>
       <li>
-        <h3>2. Design your PCB</h3>
+        <h3>Design your PCB</h3>
         <p>Follow the <a href="/guide">guide</a> to draw your schematic and route the traces in KiCad or EasyEDA.</p>
       </li>
       <li>
-        <h3>3. Track your time</h3>
+        <h3>Track your time</h3>
         <p>Start <a href="https://lapse.hackclub.com">Lapse</a> when you sit down to design, or log each session in a build journal.</p>
       </li>
       <li>
-        <h3>4. Submit your files</h3>
+        <h3>Submit your files</h3>
         <p><a href="/submit/">Send us your design files</a> and time log. Once approved, use your grant to build the board.</p>
       </li>
     </ol>
@@ -175,6 +178,6 @@
   <p class="foot-note">The hanging snowflake up top is by Mohid, built in Hacky Holidays v1.</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=dd898bfd74"></script>
 </body>
 </html>

@@ -139,7 +139,8 @@ if (hang) {
     measure();
     requestAnimationFrame(step);
   };
-  if (bob.complete) start(); else bob.addEventListener("load", start);
+  const boardImage = bob.querySelector("img");
+  if (boardImage.complete) start(); else boardImage.addEventListener("load", start);
   addEventListener("resize", () => {
     pos = null;
     measure();

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 861">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".14" stop-color="#fffde2"/>
+      <stop offset=".21" stop-color="#ffe493"/>
+      <stop offset=".31" stop-color="#ffc24a" stop-opacity=".72"/>
+      <stop offset=".57" stop-color="#ffab2e" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#ff9d20" stop-opacity="0"/>
+    </radialGradient>
+    <circle id="led" r="46" fill="url(#glow)"/>
+  </defs>
+  <use href="#led" x="450" y="701"/>
+  <use href="#led" x="450" y="656"/>
+  <use href="#led" x="450" y="555"/>
+  <use href="#led" x="526" y="525"/>
+  <use href="#led" x="597" y="597"/>
+  <use href="#led" x="632" y="737"/>
+  <use href="#led" x="661" y="660"/>
+  <use href="#led" x="721" y="717"/>
+  <use href="#led" x="738" y="630"/>
+  <use href="#led" x="815" y="566"/>
+  <use href="#led" x="556" y="451"/>
+  <use href="#led" x="658" y="451"/>
+  <use href="#led" x="759" y="451"/>
+  <use href="#led" x="863" y="451"/>
+  <use href="#led" x="814" y="336"/>
+  <use href="#led" x="526" y="376"/>
+  <use href="#led" x="598" y="306"/>
+  <use href="#led" x="741" y="272"/>
+  <use href="#led" x="660" y="242"/>
+  <use href="#led" x="720" y="182"/>
+  <use href="#led" x="632" y="162"/>
+  <use href="#led" x="450" y="347"/>
+  <use href="#led" x="450" y="246"/>
+  <use href="#led" x="450" y="144"/>
+  <use href="#led" x="450" y="72"/>
+  <use href="#led" x="562" y="88"/>
+  <use href="#led" x="337" y="89"/>
+  <use href="#led" x="378" y="377"/>
+  <use href="#led" x="307" y="305"/>
+  <use href="#led" x="273" y="162"/>
+  <use href="#led" x="244" y="243"/>
+  <use href="#led" x="184" y="183"/>
+  <use href="#led" x="166" y="272"/>
+  <use href="#led" x="348" y="451"/>
+  <use href="#led" x="247" y="451"/>
+  <use href="#led" x="146" y="451"/>
+  <use href="#led" x="42" y="451"/>
+  <use href="#led" x="89" y="340"/>
+  <use href="#led" x="90" y="563"/>
+  <use href="#led" x="378" y="526"/>
+  <use href="#led" x="307" y="596"/>
+  <use href="#led" x="165" y="630"/>
+  <use href="#led" x="244" y="660"/>
+  <use href="#led" x="184" y="719"/>
+  <use href="#led" x="273" y="739"/>
+  <use href="#led" x="452" y="451"/>
+  <use href="#led" x="337" y="811"/>
+  <use href="#led" x="565" y="815"/>
+</svg>
