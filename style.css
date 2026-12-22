@@ -135,7 +135,7 @@ h2 {
   --my: 30%;
   display: block;
   width: min(100%, 30vw, 560px);
-  margin: 0 0 0 calc(min(100%, 30vw, 560px) * -0.0242);
+  margin: 0 auto;
   padding: 0;
   border: 0;
   background: none;
@@ -210,14 +210,15 @@ h2 {
 }
 
 @keyframes board-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
 }
 
 .tagline {
   text-shadow: 0 1px 3px var(--shadow-ink);
-  margin: 22px 0 0;
+  margin: 22px auto 0;
   max-width: 32ch;
+  text-align: center;
   text-wrap: balance;
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 700;
@@ -230,6 +231,7 @@ h2 {
 .actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   margin-top: 30px;
 }
@@ -977,10 +979,8 @@ main > section {
     padding: 110px 6vw 96px;
   }
 
-  .board {
-    width: min(100%, 440px);
-    margin-left: calc(min(100%, 440px) * -0.0242);
-  }
+  .hero-copy { margin: 0 auto; }
+  .board { width: min(100%, 440px); }
 
   .credit {
     left: 6vw;
