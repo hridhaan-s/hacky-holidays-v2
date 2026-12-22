@@ -2,8 +2,6 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the copy explains the grant more than it argues for gifting; left as is, scope was the Floor only */
 :root {
   --sky-top: #171c47;
-  --sky-mid: #2a3273;
-  --sky-low: #4a5599;
   --ground: #12173b;
   --ground-2: #1a2050;
   --ink: #1a1f4a;
@@ -103,19 +101,21 @@ h2 {
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-low) 100%);
+  background:
+    linear-gradient(to top, var(--ground), transparent 14%),
+    linear-gradient(90deg, rgba(10, 13, 38, .65) 0%, rgba(10, 13, 38, .62) 40%, transparent 49%),
+    var(--sky-top) url("images/holiday-bg.png") center / cover no-repeat;
 }
 
 .hero-inner {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: 41% 34%;
+  justify-content: space-between;
   align-items: start;
-  gap: 40px;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: clamp(110px, 15vh, 170px) clamp(24px, 6vw, 90px) clamp(220px, 30vh, 320px);
+  min-height: 56.25vw;
+  padding: clamp(110px, 10vw, 170px) 5vw clamp(100px, 11vw, 200px);
 }
 
 .wordmark {
@@ -208,6 +208,7 @@ h2 {
 }
 
 .tagline {
+  text-shadow: 0 1px 3px var(--shadow-ink);
   margin: 22px 0 0;
   max-width: 32ch;
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
@@ -325,15 +326,6 @@ h2 {
 @keyframes sway {
   0%, 100% { transform: rotate(2.5deg); }
   50% { transform: rotate(-2.5deg); }
-}
-
-.scene {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  z-index: 1;
-  width: 100%;
-  height: min(56vh, 460px);
 }
 
 .snow {
@@ -690,6 +682,7 @@ main > section {
 }
 
 .credit {
+  text-shadow: 0 1px 4px var(--shadow-ink);
   position: absolute;
   top: 22px;
   right: clamp(20px, 4vw, 48px);
@@ -701,9 +694,16 @@ main > section {
 }
 
 @media (max-width: 900px) {
+  .hero {
+    background:
+      linear-gradient(to top, var(--ground), transparent 18%) bottom / 100% 56.25vw no-repeat,
+      linear-gradient(var(--sky-top), transparent 23%) bottom / 100% 56.25vw no-repeat,
+      var(--sky-top) url("images/holiday-bg.png") center bottom / 100% auto no-repeat;
+  }
+
   .hero-inner {
     grid-template-columns: minmax(0, 1fr);
-    padding-bottom: 240px;
+    padding: 110px 6vw 56.25vw;
   }
 
   .hanging { display: none; }
@@ -732,8 +732,8 @@ main > section {
 @media (max-width: 560px) {
   .cd-time { font-size: 1.7rem; }
   .flag img { width: 108px; }
-  .hero-inner { padding-top: 100px; padding-bottom: 200px; }
-  .scene { height: 260px; }
+  .hero-inner { padding-top: 100px; }
+  .credit { max-width: 50%; font-size: 1rem; text-align: right; }
   .tag-big { font-size: 1.2rem; }
 }
 
