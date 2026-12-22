@@ -55,4 +55,8 @@ Run by Seba, Hridhaan & Owais.
 
 The raccoon logo was drawn in KiCad by Hridhaan. The hanging snowflake was made by Mohid in Hacky Holidays v1.
 
+The light switch under the snowflake is [by Nawsome on Uiverse.io](https://uiverse.io/Nawsome/empty-snail-69), MIT License, Copyright (c) Nawsome.
+
+The buttons are [by SelfMadeSystem on Uiverse.io](https://uiverse.io/SelfMadeSystem/tough-fireant-47), MIT License, Copyright (c) SelfMadeSystem.
+
 A [Hack Club](https://hackclub.com) program. Questions go to [#hacky-holidays](https://hackclub.slack.com/archives/C083SK3G5D3) on Slack.

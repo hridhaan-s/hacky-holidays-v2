@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Gochi+Hand&family=Inconsolata:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=fbf1c0247d">
+<link rel="stylesheet" href="style.css?v=b697e0897f">
 </head>
 <body>
 
@@ -32,8 +32,8 @@
       </h1>
       <p class="tagline">Design a holiday PCB and earn <strong>$5</strong> an hour tracked towards building it.</p>
       <div class="actions">
-        <a class="tag tag-red" href="/submit/">Submit your PCB</a>
-        <a class="tag" href="/guide">Read the guide</a>
+        <a class="tag tag-primary" href="/submit/" data-key="s"><span>Submit your PCB</span><kbd>S</kbd></a>
+        <a class="tag tag-gold" href="/guide" data-key="g"><span>Read the guide</span><kbd>G</kbd></a>
       </div>
     </div>
 
@@ -42,9 +42,19 @@
       <div class="bob">
         <img draggable="false" src="images/boards/snowflake.webp" alt="A snowflake-shaped PCB with 48 glowing LEDs" width="900" height="861">
       </div>
+      <label class="light-switch">
+        <input type="checkbox" checked aria-label="Snowflake lights">
+        <div class="button">
+          <div class="light"></div>
+          <div class="dots"></div>
+          <div class="characters"></div>
+          <div class="shine"></div>
+          <div class="shadow"></div>
+        </div>
+      </label>
     </figure>
   </div>
-  <p class="credit">ran with <span aria-label="love">&#9829;&#xFE0E;</span> by seba, hridhaan and owais!</p>
+  <p class="credit">run with <span aria-label="love">&#9829;&#xFE0E;</span> by seba, hridhaan and owais!</p>
 </header>
 
 <main>
@@ -52,7 +62,7 @@
   <section class="deal" id="deal">
     <img class="deal-art" src="images/how-it-works.png" width="480" height="544" alt="A Hack Club ghost soldering a PCB">
     <div class="deal-copy">
-      <p><strong>How It Works:</strong>  Design a PCB for it with LEDs, sensors, buzzers, whatever you like &amp; track your design time with <a href="https://lapse.hackclub.com">Lapse</a> or a build journal and each hour turns into $5 of grant to buy components for your pcb board made PCBs, parts and shipping.</p>
+      <p><strong>How It Works:</strong> Design a holiday PCB with LEDs, sensors, buzzers, whatever you like. Track your design time with <a href="https://lapse.hackclub.com">Lapse</a> or a build journal, and every hour turns into $5 of grant money to get your board made: PCBs, parts and shipping.</p>
     </div>
     <div class="countdown" data-deadline="2027-01-06T23:59:59-05:00">
       <p class="cd-label">Submissions close January 6th</p>
@@ -162,7 +172,7 @@
   <section class="submit" id="submit">
     <h2>Ready to wrap it up?</h2>
     <p>Send us your design files and your Lapse or journal, and we'll fund the build.</p>
-    <a class="tag tag-red tag-big" href="/submit/">Open the submission form</a>
+    <a class="tag tag-primary tag-big" href="/submit/">Open the submission form</a>
   </section>
 
 </main>
@@ -178,6 +188,6 @@
   <p class="foot-note">The hanging snowflake up top is by Mohid, built in Hacky Holidays v1.</p>
 </footer>
 
-<script src="script.js?v=306c786a3f"></script>
+<script src="script.js?v=4a29bb5547"></script>
 </body>
 </html>

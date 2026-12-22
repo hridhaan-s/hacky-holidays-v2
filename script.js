@@ -261,3 +261,10 @@ if (how && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mot
     watcher.disconnect();
   }, { threshold: 0.3 }).observe(how);
 }
+
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+  const link = document.querySelector(`a[data-key="${e.key.toLowerCase()}"]`);
+  if (link) link.click();
+});
