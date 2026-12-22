@@ -47,10 +47,10 @@
   --text-muted: #c3cbea;
   --trail: #3b4889;
   --rule: #2f3874;
-  --font-body: "Nunito", system-ui, sans-serif;
-  --font-display: "DynaPuff", sans-serif;
-  --font-hand: "Gochi Hand", cursive;
-  --font-mono: "Inconsolata", ui-monospace, monospace;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-hand: "Fredoka", system-ui, sans-serif;
+  --font-mono: "Nunito Sans", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }

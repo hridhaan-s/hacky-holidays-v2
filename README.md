@@ -49,7 +49,7 @@ Pushing to GitHub doesn't redeploy by itself (yet).
 - **Deadline:** the `data-deadline` attribute on `.countdown` in `index.html`, plus the date in the FAQ.
 - **Form:** `submit/index.html` holds the Fillout embed. Swap the `data-fillout-id` to point at a different form.
 - **Guide:** `guide/index.html`. The text is the original v1 guide, so the "Submissions & manufacturing" section still describes the old process.
-- **Ornament guide:** `guide/ornament/index.html` (text), `ornament.css` (styles, themed with the site's navy/gold/red palette and DynaPuff/Nunito fonts), `ornament.js` (scroll highlight), with images in `guide/ornament/images/`. Edit the HTML directly; it's one long page with a section per `id="guide-N"`.
+- **Ornament guide:** `guide/ornament/index.html` (text), `ornament.css` (styles, themed with the site's navy/gold/red palette and Fredoka/Nunito Sans fonts), `ornament.js` (scroll highlight), with images in `guide/ornament/images/`. Edit the HTML directly; it's one long page with a section per `id="guide-N"`.
 
 ## Credits
 
