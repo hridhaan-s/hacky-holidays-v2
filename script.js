@@ -272,7 +272,8 @@ addEventListener("keydown", e => {
 
 const rotToggle = document.querySelector(".rot-toggle");
 const rotLine = "NOTHING BEATS A HACKY HOLIDAY  ✦  and right now you can get $5/hr per PCB  ✦  ";
-let rotParts = null;
+const rotCut = 3.5;
+let rotParts = null, rotLineAudio = null, rotMusic = null, rotTimers = [], rotBall = null;
 
 function setRot(on) {
   if (!rotToggle || document.body.classList.contains("rot") === on) return;
@@ -280,6 +281,13 @@ function setRot(on) {
   rotToggle.setAttribute("aria-pressed", on);
   if (!on) {
     rotParts.forEach(part => part.remove());
+    rotLineAudio.pause();
+    rotMusic.pause();
+    rotTimers.forEach(clearInterval);
+    rotTimers = [];
+    if (rotBall) rotBall.destroy();
+    rotBall = null;
+    if (window.confetti) confetti.reset();
     return;
   }
   const lights = document.createElement("div");
@@ -302,15 +310,59 @@ function setRot(on) {
   stop.textContent = "make it stop";
   stop.addEventListener("click", () => setRot(false));
   banner.append(track, stop);
-  const screen = document.createElement("div");
-  screen.className = "rot-screen";
-  const video = document.createElement("iframe");
-  video.src = "https://www.youtube-nocookie.com/embed/DTTHXi722BE?autoplay=1&loop=1&playlist=DTTHXi722BE&playsinline=1&rel=0";
-  video.title = "Nothing Beats a Jet2 Holiday";
-  video.allow = "autoplay; encrypted-media";
-  screen.appendChild(video);
-  rotParts = [lights, sparkle, banner, screen];
+  const player = document.createElement("p");
+  player.className = "rot-player";
+  const song = document.createElement("strong");
+  song.textContent = "Nothing Beats a Jet2 Holiday (karaoke)";
+  player.append("now playing", song);
+  rotParts = [lights, sparkle, banner, player];
   document.body.append(...rotParts);
+
+  const line = rotLineAudio = new Audio("/audio/hacky-line.mp3");
+  const music = rotMusic = new Audio("/audio/local/jet2-karaoke.m4a");
+  music.loop = true;
+  let said = false;
+  const say = () => {
+    said = true;
+    music.volume = .65;
+    line.currentTime = 0;
+    line.play().catch(() => { music.volume = 1; });
+  };
+  line.addEventListener("ended", () => { music.volume = 1; });
+  music.addEventListener("timeupdate", () => {
+    if (music.currentTime < rotCut) said = false;
+    else if (!said) say();
+  });
+  music.addEventListener("error", () => {
+    player.remove();
+    say();
+    rotTimers.push(setInterval(say, 17000));
+  });
+  music.play().catch(() => {});
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ball = document.createElement("div");
+  ball.className = "rot-ball";
+  rotParts.push(ball);
+  document.body.appendChild(ball);
+  import("/vendor/neodisco/index.js").then(disco => {
+    if (!ball.isConnected) return;
+    rotBall = disco.createNeoDisco(ball, { theme: "prism", size: "auto", cord: true, background: false, sparkle: .8, glow: 1.1, rotationSpeed: .3, paused: calm });
+  });
+
+  const pop = (x, angle) => window.confetti && confetti({ particleCount: 70, spread: 70, startVelocity: 48, angle, origin: { x, y: .92 }, disableForReducedMotion: true });
+  const party = () => {
+    pop(.08, 60);
+    pop(.92, 120);
+  };
+  if (window.confetti) party();
+  else {
+    const loader = document.createElement("script");
+    loader.src = "/vendor/canvas-confetti/confetti.browser.js";
+    loader.onload = () => document.body.classList.contains("rot") && party();
+    document.head.appendChild(loader);
+  }
+  rotTimers.push(setInterval(party, 4500));
 }
 
 if (rotToggle) rotToggle.addEventListener("click", () => setRot(!document.body.classList.contains("rot")));

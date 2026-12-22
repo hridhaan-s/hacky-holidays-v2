@@ -59,4 +59,6 @@ The light switch under the snowflake is [by Nawsome on Uiverse.io](https://uiver
 
 The buttons are [by SelfMadeSystem on Uiverse.io](https://uiverse.io/SelfMadeSystem/tough-fireant-47), MIT License, Copyright (c) SelfMadeSystem.
 
+Brain rot mode uses [NeoDisco](https://github.com/vikingmute/neo-disco) for the disco ball (MIT License, Copyright (c) 2026 Viking Mute) and [canvas-confetti](https://github.com/catdad/canvas-confetti) for the confetti (ISC License, Copyright (c) 2020 Kiril Vatev). Both are vendored in `vendor/` with their licenses.
+
 A [Hack Club](https://hackclub.com) program. Questions go to [#hacky-holidays](https://hackclub.slack.com/archives/C083SK3G5D3) on Slack.
