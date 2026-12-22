@@ -2,11 +2,11 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the copy explains the grant more than it argues for gifting; left as is, scope was the Floor only */
 :root {
   --sky-top: #172f7b;
-  --ground: #13286a;
-  --ground-2: #1a3482;
+  --ground: #102056;
+  --ground-2: #192d70;
   --ink: #1a1f4a;
   --frost: #c9d4f5;
-  --mist: #7d8cc4;
+  --mist: #b4c3ec;
   --cream: #fff6d8;
   --red: #ec3750;
   --gold: #f5b73d;
@@ -45,8 +45,8 @@
   --shadow-deep: rgba(5, 7, 27, .6);
   --text-soft: #dfe5fb;
   --text-muted: #c3cbea;
-  --trail: #3b4889;
-  --rule: #2f3874;
+  --trail: #6f8fd6;
+  --rule: #2f4588;
   --font-body: "Nunito Sans", system-ui, sans-serif;
   --font-display: "Fredoka", system-ui, sans-serif;
   --font-hand: "Fredoka", system-ui, sans-serif;
@@ -104,9 +104,25 @@ h2 {
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(to top, var(--ground), transparent 14%),
+    radial-gradient(ellipse 62% 46% at 12% 100%, rgba(62, 104, 200, .8), rgba(62, 104, 200, .38) 45%, transparent),
     linear-gradient(90deg, rgba(10, 13, 38, .65) 0%, rgba(10, 13, 38, .62) 40%, transparent 49%),
     var(--sky-top) url("images/holiday-bg.webp") center / cover no-repeat;
+}
+
+@media (min-width: 901px) {
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    z-index: 3;
+    height: 54px;
+    background: var(--ground);
+    pointer-events: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 34'%3E%3Cpath d='M0 2C21 2 37 18 58 18S95 2 116 2V34H0Z'/%3E%3C/svg%3E") 0 100% / 116px 34px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 18'%3E%3Cpath d='M-70 15C-45 15-25 3 0 3S45 15 70 15 115 3 140 3 185 15 210 15' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") 0 0 / 140px 18px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 34'%3E%3Cpath d='M0 2C21 2 37 18 58 18S95 2 116 2V34H0Z'/%3E%3C/svg%3E") 0 100% / 116px 34px repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 18'%3E%3Cpath d='M-70 15C-45 15-25 3 0 3S45 15 70 15 115 3 140 3 185 15 210 15' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") 0 0 / 140px 18px repeat-x;
+  }
+
+  .hero .credit { bottom: 72px; }
 }
 
 .hero-copy { max-width: 600px; }
@@ -756,7 +772,6 @@ main > section {
   max-width: none !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
-  background: var(--ground-2);
 }
 
 .boards-head, .boards .more {

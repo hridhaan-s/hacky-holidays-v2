@@ -7,9 +7,9 @@
 
 :root {
   --sky-top: #172f7b;
-  --ground: #13286a;
-  --ground-2: #1a3482;
-  --paper: #1a3482;
+  --ground: #102056;
+  --ground-2: #192d70;
+  --paper: #192d70;
   --ink: #dfe5fb;
   --text-soft: #dfe5fb;
   --ink-dark: #1a1f4a;
@@ -24,7 +24,7 @@
   --frost: #c9d4f5;
   --line: #2f3874;
   --rule: #2f3874;
-  --beige: #13286a;
+  --beige: #102056;
   --shadow-ink: #0a0d26;
   --display: 'Fredoka', system-ui, sans-serif;
   --body: 'Nunito Sans', system-ui, sans-serif;
