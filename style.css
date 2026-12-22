@@ -977,17 +977,35 @@ main > section {
   .wiring { grid-template-columns: minmax(0, 1fr); }
 }
 
-.rot-toggle {
-  padding: 0;
+html:has(#rot-gate[open]) { overflow: hidden; }
+#rot-gate::backdrop { background: #000; }
+#rot-gate {
+  background: #000;
+  color: white;
   border: 0;
-  background: none;
-  font: inherit;
-  font-size: .95rem;
-  color: var(--mist);
-  cursor: pointer;
+  text-align: center;
+  padding: 24px;
 }
 
-.rot-toggle:hover, .rot-toggle[aria-pressed="true"] { color: var(--gold); }
+#rot-gate h2 {
+  margin: 0 0 32px;
+  font: 700 clamp(2rem, 8vw, 5rem)/1.1 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+#rot-gate button {
+  gap: .6em;
+  padding: .75em 1.35em;
+  font-size: 1.25rem;
+  border-radius: 2em;
+}
+
+#rot-gate button::before {
+  content: "";
+  border: .36em solid transparent;
+  border-left: .56em solid currentColor;
+  border-right: 0;
+}
 
 .rot-lights, .rot-sparkle {
   position: fixed;
@@ -1081,9 +1099,11 @@ body.rot .rot-stop { animation: none; }
   align-items: center;
   width: max-content;
   pointer-events: none;
-  font-size: clamp(3rem, 6vw, 5rem);
+
   animation: rot-fly 5s linear both;
 }
+
+.rot-flight img { width: clamp(90px, 10vw, 150px); }
 
 .rot-flight span {
   position: relative;
