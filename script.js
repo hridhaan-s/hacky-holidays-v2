@@ -265,6 +265,52 @@ if (how && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mot
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.target.closest("input, textarea, select, [contenteditable]")) return;
-  const link = document.querySelector(`a[data-key="${e.key.toLowerCase()}"]`);
+  if (e.key === "Escape") return setRot(false);
+  const link = document.querySelector(`[data-key="${e.key.toLowerCase()}"]`);
   if (link) link.click();
 });
+
+const rotToggle = document.querySelector(".rot-toggle");
+const rotLine = "NOTHING BEATS A HACKY HOLIDAY  ✦  and right now you can get $5/hr per PCB  ✦  ";
+let rotParts = null;
+
+function setRot(on) {
+  if (!rotToggle || document.body.classList.contains("rot") === on) return;
+  document.body.classList.toggle("rot", on);
+  rotToggle.setAttribute("aria-pressed", on);
+  if (!on) {
+    rotParts.forEach(part => part.remove());
+    return;
+  }
+  const lights = document.createElement("div");
+  lights.className = "rot-lights";
+  const sparkle = document.createElement("div");
+  sparkle.className = "rot-sparkle";
+  const banner = document.createElement("div");
+  banner.className = "rot-banner";
+  const track = document.createElement("div");
+  track.className = "rot-track";
+  track.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 4; i++) {
+    const copy = document.createElement("span");
+    copy.textContent = rotLine;
+    track.appendChild(copy);
+  }
+  const stop = document.createElement("button");
+  stop.className = "tag tag-primary rot-stop";
+  stop.type = "button";
+  stop.textContent = "make it stop";
+  stop.addEventListener("click", () => setRot(false));
+  banner.append(track, stop);
+  const screen = document.createElement("div");
+  screen.className = "rot-screen";
+  const video = document.createElement("iframe");
+  video.src = "https://www.youtube-nocookie.com/embed/DTTHXi722BE?autoplay=1&loop=1&playlist=DTTHXi722BE&playsinline=1&rel=0";
+  video.title = "Nothing Beats a Jet2 Holiday";
+  video.allow = "autoplay; encrypted-media";
+  screen.appendChild(video);
+  rotParts = [lights, sparkle, banner, screen];
+  document.body.append(...rotParts);
+}
+
+if (rotToggle) rotToggle.addEventListener("click", () => setRot(!document.body.classList.contains("rot")));

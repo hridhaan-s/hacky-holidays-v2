@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Gochi+Hand&family=Inconsolata:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=b697e0897f">
+<link rel="stylesheet" href="style.css?v=297f7bce38">
 </head>
 <body>
 
@@ -42,16 +42,6 @@
       <div class="bob">
         <img draggable="false" src="images/boards/snowflake.webp" alt="A snowflake-shaped PCB with 48 glowing LEDs" width="900" height="861">
       </div>
-      <label class="light-switch">
-        <input type="checkbox" checked aria-label="Snowflake lights">
-        <div class="button">
-          <div class="light"></div>
-          <div class="dots"></div>
-          <div class="characters"></div>
-          <div class="shine"></div>
-          <div class="shadow"></div>
-        </div>
-      </label>
     </figure>
   </div>
   <p class="credit">run with <span aria-label="love">&#9829;&#xFE0E;</span> by seba, hridhaan and owais!</p>
@@ -184,10 +174,26 @@
     <a href="https://hackclub.com/privacy-and-terms#hack-club-standard-terms-and-conditions">terms</a>
     <a href="https://hackclub.com/privacy-and-terms#hack-club-privacy-notice">privacy</a>
     <a href="https://forms.hackclub.com/bounty">fulfillment bounty</a>
+    <button class="rot-toggle" type="button" data-key="b" aria-pressed="false">brain rot mode</button>
   </nav>
-  <p class="foot-note">The hanging snowflake up top is by Mohid, built in Hacky Holidays v1.</p>
+  <div class="foot-row">
+    <p class="foot-note">The hanging snowflake up top is by Mohid, built in Hacky Holidays v1.</p>
+    <label class="lights">
+      <span>snowflake lights</span>
+      <span class="light-switch">
+        <input type="checkbox" checked aria-label="Snowflake lights">
+        <span class="button">
+          <span class="light"></span>
+          <span class="dots"></span>
+          <span class="characters"></span>
+          <span class="shine"></span>
+          <span class="shadow"></span>
+        </span>
+      </span>
+    </label>
+  </div>
 </footer>
 
-<script src="script.js?v=4a29bb5547"></script>
+<script src="script.js?v=f4d96c05cc"></script>
 </body>
 </html>
