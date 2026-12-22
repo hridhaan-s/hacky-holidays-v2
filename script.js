@@ -273,7 +273,7 @@ addEventListener("keydown", e => {
 const rotToggle = document.querySelector(".rot-toggle");
 const rotLine = "NOTHING BEATS A HACKY HOLIDAY  ✦  and right now you can get $5/hr per PCB  ✦  ";
 const rotCut = 3.5;
-let rotParts = null, rotLineAudio = null, rotMusic = null, rotTimers = [], rotBall = null;
+let rotParts = null, rotLineAudio = null, rotMusic = null, rotHorn = null, rotTimers = [], rotBall = null;
 
 function setRot(on) {
   if (!rotToggle || document.body.classList.contains("rot") === on) return;
@@ -284,6 +284,7 @@ function setRot(on) {
     rotParts.forEach(part => part.remove());
     rotLineAudio.pause();
     rotMusic.pause();
+    rotHorn.pause();
     rotTimers.forEach(clearInterval);
     rotTimers = [];
     if (rotBall) rotBall.destroy();
@@ -323,6 +324,7 @@ function setRot(on) {
 
   const line = rotLineAudio = new Audio("/audio/hacky-line.mp3");
   const music = rotMusic = new Audio("/audio/jet2-karaoke.m4a");
+  const horn = rotHorn = new Audio("/audio/airhorn.wav");
   music.loop = true;
   let said = false;
   const say = () => {
@@ -331,7 +333,25 @@ function setRot(on) {
     line.currentTime = 0;
     line.play().catch(() => { music.volume = 1; });
   };
-  line.addEventListener("ended", () => { music.volume = 1; });
+  const slogans = ["$5/hr per PCB", "✦ +5000 aura ✦", "zero brain cells, two layers", "final boarding call for KiCad"];
+  const plane = document.createElement("div");
+  plane.className = "rot-flight";
+  plane.setAttribute("aria-hidden", "true");
+  const flag = document.createElement("span");
+  plane.append(flag, "✈️");
+  plane.addEventListener("animationend", () => plane.remove());
+  rotParts.push(plane);
+  let flight = 0;
+  line.addEventListener("ended", () => {
+    if (!banner.isConnected) return;
+    music.volume = 1;
+    horn.currentTime = 0;
+    horn.play().catch(() => {});
+    if (calm) return;
+
+    flag.textContent = slogans[flight++ % slogans.length];
+    document.body.append(plane);
+  });
   music.addEventListener("timeupdate", () => {
     if (!player.isConnected) return;
     if (music.currentTime < rotCut) said = false;
