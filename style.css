@@ -115,7 +115,7 @@ h2 {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: 41% 34%;
+  grid-template-columns: 34% 34%;
   justify-content: space-between;
   align-items: start;
   min-height: 56.25vw;
@@ -123,7 +123,7 @@ h2 {
 }
 
 .wordmark {
-  margin: 0 0 0 -14px;
+  margin: 0;
   line-height: 0;
 }
 
@@ -134,7 +134,8 @@ h2 {
   --mx: 50%;
   --my: 30%;
   display: block;
-  width: min(100%, 600px);
+  width: min(100%, 30vw, 560px);
+  margin: 0 0 0 calc(min(100%, 30vw, 560px) * -0.0242);
   padding: 0;
   border: 0;
   background: none;
@@ -209,15 +210,14 @@ h2 {
 }
 
 @keyframes board-float {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-8px) rotate(1deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .tagline {
   text-shadow: 0 1px 3px var(--shadow-ink);
-  margin: 22px auto 0;
+  margin: 22px 0 0;
   max-width: 32ch;
-  text-align: center;
   text-wrap: balance;
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 700;
@@ -230,7 +230,6 @@ h2 {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 14px;
   margin-top: 30px;
 }
@@ -976,6 +975,11 @@ main > section {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     padding: 110px 6vw 96px;
+  }
+
+  .board {
+    width: min(100%, 440px);
+    margin-left: calc(min(100%, 440px) * -0.0242);
   }
 
   .credit {
