@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/logo-raccoon.svg" alt="Hacky Holidays v2" width="420">
+  <img src="images/hackyholidayslogo.webp" alt="Hacky Holidays v2" width="420">
 </p>
 
 # Hacky Holidays v2
@@ -18,7 +18,8 @@ guide/            the KiCad guide (moved over from the v1 site)
 guide/ornament/   the Lighting PCB Ornament guide (Advent Day 6, Hacky Holidays themed)
 submit/           the submission form, full screen (Fillout)
 style.css         styles for every page
-script.js         the snowflake, brain rot mode and the countdown
+script.js         the logo flip, the snowflake, the countdown and brain rot mode
+rot/              brain rot mode: the disco ball and lights, the LED sign
 images/           logo, favicon, guide screenshots, v1 boards
 ```
 

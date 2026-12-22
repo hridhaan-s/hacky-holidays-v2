@@ -46,23 +46,162 @@ if (rope) {
   addEventListener("load", drawRope);
 }
 
-const logo3d = document.querySelector(".logo-3d");
-if (logo3d && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  logo3d.addEventListener("pointermove", (e) => {
-    const r = logo3d.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    logo3d.classList.add("is-tilting");
-    logo3d.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
-    logo3d.style.setProperty("--rx", `${(0.5 - y) * 16}deg`);
-    logo3d.style.setProperty("--mx", `${x * 100}%`);
-    logo3d.style.setProperty("--my", `${y * 100}%`);
+const hang = document.querySelector(".hanging");
+
+if (hang) {
+  const bob = hang.querySelector(".bob");
+  const line = hang.querySelector(".thread line");
+  const hero = document.querySelector(".hero");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const holeY = .038;
+
+  let anchor, rest, length;
+  let pos, prev, angle = 0, spin = 0;
+  let held = null;
+  let lastMove = performance.now();
+
+  function measure() {
+    const f = hang.getBoundingClientRect();
+    const h = hero.getBoundingClientRect();
+    const restX = f.width / 2;
+    const restY = bob.offsetTop + bob.offsetHeight * holeY;
+    anchor = { x: restX, y: h.top - f.top };
+    rest = { x: restX, y: restY };
+    length = restY - anchor.y;
+    if (!pos) {
+      pos = { x: rest.x + (calm ? 0 : 18), y: rest.y };
+      prev = { ...pos };
+    }
+  }
+
+  const tick = 1000 / 60;
+  let last = performance.now(), owed = 0;
+
+  let drawn = null;
+
+  function simulate(now) {
+    drawn = { x: pos.x, y: pos.y, angle };
+    if (held) {
+      prev = { ...pos };
+      pos.x += (held.x - pos.x) * .28;
+      pos.y += (held.y - pos.y) * .28;
+    } else {
+      const vx = (pos.x - prev.x) * .996;
+      const vy = (pos.y - prev.y) * .996;
+      prev = { ...pos };
+      pos.x += vx;
+      pos.y += vy + .1;
+      if (!calm && now - lastMove > 2500) pos.x += Math.sin(now / 2600) * .012;
+    }
+
+    const dx = pos.x - anchor.x;
+    const dy = pos.y - anchor.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > length) {
+      const pull = (dist - length) * .45 / dist;
+      pos.x -= dx * pull;
+      pos.y -= dy * pull;
+    }
+
+    const target = -Math.atan2(pos.x - anchor.x, pos.y - anchor.y);
+    if (dist >= length - .5) {
+      let diff = target - angle;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      spin += diff * .035;
+    }
+    spin *= .93;
+    angle += spin;
+  }
+
+  function step() {
+    const now = performance.now();
+    owed = Math.min(owed + now - last, 100);
+    last = now;
+    while (owed >= tick) {
+      simulate(now);
+      owed -= tick;
+    }
+
+    const from = drawn || { x: pos.x, y: pos.y, angle };
+    const mix = owed / tick;
+    const x = from.x + (pos.x - from.x) * mix;
+    const y = from.y + (pos.y - from.y) * mix;
+    const turn = from.angle + (angle - from.angle) * mix;
+
+    line.setAttribute("x1", anchor.x);
+    line.setAttribute("y1", anchor.y);
+    line.setAttribute("x2", x);
+    line.setAttribute("y2", y);
+    bob.style.transform = `translate(${x - rest.x}px, ${y - rest.y}px) rotate(${turn}rad)`;
+    requestAnimationFrame(step);
+  }
+
+  let grab = { x: 0, y: 0 };
+
+  bob.addEventListener("pointerdown", e => {
+    const f = hang.getBoundingClientRect();
+    grab = { x: e.clientX - f.left - pos.x, y: e.clientY - f.top - pos.y };
+    held = { x: pos.x, y: pos.y };
+    bob.classList.add("held");
+    try { bob.setPointerCapture(e.pointerId); } catch {}
   });
-  logo3d.addEventListener("pointerleave", () => {
-    logo3d.classList.remove("is-tilting");
-    logo3d.style.setProperty("--rx", "0deg");
-    logo3d.style.setProperty("--ry", "0deg");
+
+  bob.addEventListener("pointermove", e => {
+    if (!held) return;
+    const f = hang.getBoundingClientRect();
+    held = { x: e.clientX - f.left - grab.x, y: e.clientY - f.top - grab.y };
+    lastMove = performance.now();
   });
+
+  const drop = () => {
+    held = null;
+    bob.classList.remove("held");
+    lastMove = performance.now();
+  };
+  bob.addEventListener("pointerup", drop);
+  bob.addEventListener("pointercancel", drop);
+
+  const start = () => {
+    measure();
+    requestAnimationFrame(step);
+  };
+  const boardImage = bob.querySelector("img");
+  if (boardImage.complete) start(); else boardImage.addEventListener("load", start);
+  addEventListener("resize", () => {
+    pos = null;
+    drawn = null;
+    measure();
+  });
+}
+
+const board = document.querySelector(".board");
+if (board) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const inner = board.querySelector(".board-inner");
+
+  board.addEventListener("click", () => {
+    const flipped = board.getAttribute("aria-pressed") === "true";
+    board.setAttribute("aria-pressed", String(!flipped));
+  });
+
+  if (fine && !calm) {
+    board.addEventListener("pointermove", (e) => {
+      const r = inner.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      board.classList.add("is-tilting");
+      board.style.setProperty("--ry", `${(x - 0.5) * 22}deg`);
+      board.style.setProperty("--rx", `${(0.5 - y) * 16}deg`);
+      board.style.setProperty("--mx", `${x * 100}%`);
+      board.style.setProperty("--my", `${y * 100}%`);
+    });
+    board.addEventListener("pointerleave", () => {
+      board.classList.remove("is-tilting");
+      board.style.setProperty("--rx", "0deg");
+      board.style.setProperty("--ry", "0deg");
+    });
+  }
 }
 
 const countdown = document.querySelector(".countdown");
@@ -124,24 +263,39 @@ if (how && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mot
 }
 
 addEventListener("keydown", e => {
-  if (e.key === "Escape") setRot(false);
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (rotGate?.open) {
+    if (e.key.toLowerCase() === "b") rotGate.querySelector("button").click();
+    return;
+  }
+  if (e.key === "Escape") return setRot(false);
+  if (e.key.toLowerCase() === "b" && rotGate) {
+    if (document.body.classList.contains("rot")) setRot(false);
+    else showRotGate();
+    return;
+  }
+  const link = document.querySelector(`[data-key="${e.key.toLowerCase()}"]`);
+  if (link) link.click();
 });
 
-const rotToggle = document.querySelector(".rot-toggle");
+const rotGate = document.querySelector("#rot-gate");
 const rotLine = "NOTHING BEATS A HACKY HOLIDAY  ✦  and right now you can get $5/hr per PCB  ✦  ";
-const rotCut = 3.5;
-let rotParts = null, rotLineAudio = null, rotMusic = null, rotHorn = null, rotTimers = [], rotBall = null;
+let rotParts = [], rotMusic, rotTimers = [], rotBall = null;
+
+function showRotGate() {
+  history.replaceState(null, "", "/rot");
+  scrollTo({ top: 0, behavior: "instant" });
+  rotGate.showModal();
+}
 
 function setRot(on) {
-  if (!rotToggle || document.body.classList.contains("rot") === on) return;
+  if (!rotGate || document.body.classList.contains("rot") === on) return;
   document.body.classList.toggle("rot", on);
-  rotToggle.setAttribute("aria-pressed", on);
   if (!on) {
-    if (location.pathname === "/rot") history.replaceState(null, "", "/");
+    history.replaceState(null, "", "/");
     rotParts.forEach(part => part.remove());
-    rotLineAudio.pause();
     rotMusic.pause();
-    rotHorn.pause();
     rotTimers.forEach(clearInterval);
     rotTimers = [];
     if (rotBall) rotBall.destroy();
@@ -149,100 +303,61 @@ function setRot(on) {
     if (window.confetti) confetti.reset();
     return;
   }
-  const lights = document.createElement("div");
-  lights.className = "rot-lights";
-  const sparkle = document.createElement("div");
-  sparkle.className = "rot-sparkle";
   const banner = document.createElement("div");
   banner.className = "rot-banner";
-  const track = document.createElement("div");
-  track.className = "rot-track";
-  track.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 4; i++) {
-    const copy = document.createElement("span");
-    copy.textContent = rotLine;
-    track.appendChild(copy);
-  }
   const stop = document.createElement("button");
   stop.className = "tag tag-primary rot-stop";
   stop.type = "button";
   stop.textContent = "make it stop";
   stop.addEventListener("click", () => setRot(false));
-  banner.append(track, stop);
-  const player = document.createElement("p");
-  player.className = "rot-player";
-  const song = document.createElement("strong");
-  song.textContent = "Nothing Beats a Jet2 Holiday (karaoke)";
-  const status = document.createElement("span");
-  status.textContent = "loading audio";
-  player.append(status, song);
-  rotParts = [lights, sparkle, banner, player];
-  document.body.append(...rotParts);
+  banner.append(stop);
+  rotParts = [banner];
+  document.body.append(banner);
 
-  const line = rotLineAudio = new Audio("/audio/hacky-line.mp3");
-  const music = rotMusic = new Audio("/audio/jet2-karaoke.m4a");
-  const horn = rotHorn = new Audio("/audio/airhorn.wav");
+  const music = rotMusic = new Audio("/audio/rot-loop.mp3");
   music.loop = true;
-  let said = false;
-  const say = () => {
-    said = true;
-    music.volume = .4;
-    line.currentTime = 0;
-    line.play().catch(() => { music.volume = 1; });
-  };
   const slogans = ["$5/hr per PCB", "✦ +5000 aura ✦", "zero brain cells, two layers", "final boarding call for KiCad"];
   const plane = document.createElement("div");
   plane.className = "rot-flight";
   plane.setAttribute("aria-hidden", "true");
   const flag = document.createElement("span");
-  plane.append(flag, "✈️");
+  const jet = document.createElement("img");
+  jet.src = "/images/rot-plane.svg";
+  jet.alt = "";
+  plane.append(flag, jet);
   plane.addEventListener("animationend", () => plane.remove());
   rotParts.push(plane);
   let flight = 0;
-  line.addEventListener("ended", () => {
-    if (!banner.isConnected) return;
-    music.volume = 1;
-    horn.currentTime = 0;
-    horn.play().catch(() => {});
-    if (calm) return;
-
-    flag.textContent = slogans[flight++ % slogans.length];
-    document.body.append(plane);
-  });
-  music.addEventListener("timeupdate", () => {
-    if (!player.isConnected) return;
-    if (music.currentTime < rotCut) said = false;
-    else if (!said) say();
-  });
-  music.addEventListener("error", () => {
-    if (!player.isConnected) return;
-    player.remove();
-    say();
-    rotTimers.push(setInterval(say, 17000));
-  });
-  const play = document.createElement("button");
-  play.type = "button";
-  play.className = "tag tag-primary";
-  play.textContent = "Play sound (B)";
-  const start = async () => {
-    try {
-      await music.play();
-      status.textContent = "now playing";
-    } catch (error) {
-      if (error.name === "NotAllowedError") status.replaceChildren(play);
-    }
-  };
-  play.addEventListener("click", start);
-  start();
-
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ball = document.createElement("div");
-  ball.className = "rot-ball";
-  rotParts.push(ball);
-  document.body.appendChild(ball);
-  import("/vendor/neodisco/index.js").then(disco => {
-    if (!ball.isConnected) return;
-    rotBall = disco.createNeoDisco(ball, { theme: "prism", size: "auto", cord: true, background: false, sparkle: .8, glow: 1.1, rotationSpeed: .3, paused: calm });
+  // The horn starts at 14.64s in the mixed track.
+  let flew = false;
+  music.addEventListener("timeupdate", () => {
+    if (calm || !banner.isConnected) return;
+    if (music.currentTime < 14.64) {
+      flew = false;
+    } else if (!flew) {
+      flew = true;
+      flag.textContent = slogans[flight++ % slogans.length];
+      document.body.append(plane);
+    }
+  });
+  music.play().catch(() => {
+    if (!banner.isConnected) return;
+    setRot(false);
+    rotGate.querySelector("button").textContent = "Retry audio";
+    showRotGate();
+  });
+
+  Promise.all([import("/rot/disco.js"), import("/rot/sign.js")]).then(([{ createDisco }, { createSign }]) => {
+    if (!banner.isConnected) return;
+    const disco = createDisco({ music, calm });
+    const sign = createSign({ music, calm });
+    rotParts.push(...disco.parts);
+    document.body.append(...disco.parts);
+    banner.prepend(sign.canvas);
+    disco.start();
+    sign.start();
+    rotBall = { destroy: () => (disco.destroy(), sign.destroy()) };
   });
 
   const pop = (x, angle) => window.confetti && confetti({ particleCount: 70, spread: 70, startVelocity: 48, angle, origin: { x, y: .92 }, disableForReducedMotion: true });
@@ -260,14 +375,14 @@ function setRot(on) {
   rotTimers.push(setInterval(party, 4500));
 }
 
-if (rotToggle) {
-  rotToggle.addEventListener("click", () => {
-    const play = document.querySelector(".rot-player button");
-    if (play) play.click();
-    else setRot(!document.body.classList.contains("rot"));
-  });
-  if (location.search === "?rot" || /^\/rot\/?$/.test(location.pathname)) {
-    history.replaceState(null, "", "/rot");
+if (rotGate) {
+  rotGate.addEventListener("cancel", () => history.replaceState(null, "", "/"));
+  rotGate.querySelector("button").addEventListener("click", () => {
+    rotGate.close();
+    scrollTo({ top: 0, behavior: "instant" });
     setRot(true);
+  });
+  if (new URLSearchParams(location.search).has("rot") || /^\/rot\/?$/.test(location.pathname)) {
+    showRotGate();
   }
 }
