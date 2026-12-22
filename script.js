@@ -265,26 +265,37 @@ if (how && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-mot
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (rotGate?.open) {
+    if (e.key.toLowerCase() === "b") rotGate.querySelector("button").click();
+    return;
+  }
   if (e.key === "Escape") return setRot(false);
+  if (e.key.toLowerCase() === "b" && rotGate) {
+    if (document.body.classList.contains("rot")) setRot(false);
+    else showRotGate();
+    return;
+  }
   const link = document.querySelector(`[data-key="${e.key.toLowerCase()}"]`);
   if (link) link.click();
 });
 
-const rotToggle = document.querySelector(".rot-toggle");
+const rotGate = document.querySelector("#rot-gate");
 const rotLine = "NOTHING BEATS A HACKY HOLIDAY  ✦  and right now you can get $5/hr per PCB  ✦  ";
-const rotCut = 3.5;
-let rotParts = null, rotLineAudio = null, rotMusic = null, rotHorn = null, rotTimers = [], rotBall = null;
+let rotParts = [], rotMusic, rotTimers = [], rotBall = null;
+
+function showRotGate() {
+  history.replaceState(null, "", "/rot");
+  scrollTo({ top: 0, behavior: "instant" });
+  rotGate.showModal();
+}
 
 function setRot(on) {
-  if (!rotToggle || document.body.classList.contains("rot") === on) return;
+  if (!rotGate || document.body.classList.contains("rot") === on) return;
   document.body.classList.toggle("rot", on);
-  rotToggle.setAttribute("aria-pressed", on);
   if (!on) {
-    if (location.pathname === "/rot") history.replaceState(null, "", "/");
+    history.replaceState(null, "", "/");
     rotParts.forEach(part => part.remove());
-    rotLineAudio.pause();
     rotMusic.pause();
-    rotHorn.pause();
     rotTimers.forEach(clearInterval);
     rotTimers = [];
     if (rotBall) rotBall.destroy();
@@ -322,63 +333,42 @@ function setRot(on) {
   rotParts = [lights, sparkle, banner, player];
   document.body.append(...rotParts);
 
-  const line = rotLineAudio = new Audio("/audio/hacky-line.mp3");
-  const music = rotMusic = new Audio("/audio/jet2-karaoke.m4a");
-  const horn = rotHorn = new Audio("/audio/airhorn.wav");
+  const music = rotMusic = new Audio("/audio/rot-loop.mp3");
   music.loop = true;
-  let said = false;
-  const say = () => {
-    said = true;
-    music.volume = .4;
-    line.currentTime = 0;
-    line.play().catch(() => { music.volume = 1; });
-  };
   const slogans = ["$5/hr per PCB", "✦ +5000 aura ✦", "zero brain cells, two layers", "final boarding call for KiCad"];
   const plane = document.createElement("div");
   plane.className = "rot-flight";
   plane.setAttribute("aria-hidden", "true");
   const flag = document.createElement("span");
-  plane.append(flag, "✈️");
+  const jet = document.createElement("img");
+  jet.src = "/images/rot-plane.svg";
+  jet.alt = "";
+  plane.append(flag, jet);
   plane.addEventListener("animationend", () => plane.remove());
   rotParts.push(plane);
   let flight = 0;
-  line.addEventListener("ended", () => {
-    if (!banner.isConnected) return;
-    music.volume = 1;
-    horn.currentTime = 0;
-    horn.play().catch(() => {});
-    if (calm) return;
-
-    flag.textContent = slogans[flight++ % slogans.length];
-    document.body.append(plane);
-  });
-  music.addEventListener("timeupdate", () => {
-    if (!player.isConnected) return;
-    if (music.currentTime < rotCut) said = false;
-    else if (!said) say();
-  });
-  music.addEventListener("error", () => {
-    if (!player.isConnected) return;
-    player.remove();
-    say();
-    rotTimers.push(setInterval(say, 17000));
-  });
-  const play = document.createElement("button");
-  play.type = "button";
-  play.className = "tag tag-primary";
-  play.textContent = "Play sound (B)";
-  const start = async () => {
-    try {
-      await music.play();
-      status.textContent = "now playing";
-    } catch (error) {
-      if (error.name === "NotAllowedError") status.replaceChildren(play);
-    }
-  };
-  play.addEventListener("click", start);
-  start();
-
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The horn starts at 14.64s in the mixed track.
+  let flew = false;
+  music.addEventListener("timeupdate", () => {
+    if (calm || !player.isConnected) return;
+    if (music.currentTime < 14.64) {
+      flew = false;
+    } else if (!flew) {
+      flew = true;
+      flag.textContent = slogans[flight++ % slogans.length];
+      document.body.append(plane);
+    }
+  });
+  music.play().then(() => {
+    status.textContent = "now playing";
+  }).catch(() => {
+    if (!player.isConnected) return;
+    setRot(false);
+    rotGate.querySelector("button").textContent = "Retry audio";
+    showRotGate();
+  });
+
   const ball = document.createElement("div");
   ball.className = "rot-ball";
   rotParts.push(ball);
@@ -403,14 +393,14 @@ function setRot(on) {
   rotTimers.push(setInterval(party, 4500));
 }
 
-if (rotToggle) {
-  rotToggle.addEventListener("click", () => {
-    const play = document.querySelector(".rot-player button");
-    if (play) play.click();
-    else setRot(!document.body.classList.contains("rot"));
-  });
-  if (location.search === "?rot" || /^\/rot\/?$/.test(location.pathname)) {
-    history.replaceState(null, "", "/rot");
+if (rotGate) {
+  rotGate.addEventListener("cancel", () => history.replaceState(null, "", "/"));
+  rotGate.querySelector("button").addEventListener("click", () => {
+    rotGate.close();
+    scrollTo({ top: 0, behavior: "instant" });
     setRot(true);
+  });
+  if (new URLSearchParams(location.search).has("rot") || /^\/rot\/?$/.test(location.pathname)) {
+    showRotGate();
   }
 }

@@ -183,33 +183,6 @@ a:hover { color: var(--gold-hover); }
 /* ---------- overview ---------- */
 .overview { margin-top: 8px; }
 
-.mission-head {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: 16px;
-}
-.mission-time {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 14px 5px;
-  background: rgba(245, 183, 61, 0.12);
-  border: 2px solid rgba(245, 183, 61, 0.55);
-  border-radius: 999px;
-  font-family: var(--display);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.03em;
-  color: var(--gold);
-}
-.mission-time::before {
-  content: "✦";
-  font-size: 0.85em;
-  color: var(--red-light);
-}
-
 .mission-card { /* night-blue card */
   padding: 26px 22px 14px;
   background: var(--paper);
@@ -476,7 +449,6 @@ a:hover { color: var(--gold-hover); }
 @media (max-width: 700px) {
   .mission-top { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
   .mission-image { width: 120px; max-height: 140px; margin-right: 0; }
-  .mission-time { font-size: 19px; }
   .mission-card { padding: 20px 16px 12px; }
   .mission-card h1 { font-size: clamp(1.75rem, 8vw, 2.2rem); }
   .mission-expert { padding: 16px 18px; }
