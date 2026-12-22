@@ -440,48 +440,75 @@ main > section {
 
 .how {
   position: relative;
-  padding-top: 0;
+  padding: 32px 4% 80px;
   text-align: center;
 }
 
+.how h2, .steps li {
+  border-radius: 50%;
+  border: 2px solid var(--rim);
+  background:
+    radial-gradient(ellipse 72% 43% at 50% 4%, #ffffff80, #ffffff09 85%, transparent 86%),
+    linear-gradient(var(--top), var(--base) 55%, var(--bottom));
+  box-shadow: inset 0 3px 4px #ffffff85, inset 0 -5px 6px #0004, 0 6px 7px #05071b80;
+  color: white;
+  text-shadow: 0 1px 2px #0009;
+}
+
 .how h2 {
+  --top: #83b0e0;
+  --base: #396ca8;
+  --bottom: #203e74;
+  --rim: #b7d3ef;
   position: absolute;
+  z-index: 1;
+  top: calc(50% - 24px);
   left: 50%;
-  top: 260px;
   transform: translate(-50%, -50%);
+  display: grid;
+  place-content: center;
+  width: 25%;
+  height: 180px;
   margin: 0;
-  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font: bold clamp(1.65rem, 3vw, 2.35rem)/1.08 Calibri, Carlito, Arial, sans-serif;
 }
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(2, 32%);
+  grid-template-columns: repeat(2, 37%);
   justify-content: space-between;
-  align-items: center;
-  grid-template-rows: repeat(2, minmax(240px, auto));
-  row-gap: 40px;
+  gap: 52px 0;
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
-  background: url("images/map/branches.svg") center / 36% 78% no-repeat;
+  font-family: Calibri, Carlito, Arial, sans-serif;
 }
 
-.steps img { width: 84px; height: 80px; }
-
-.steps h3 {
-  margin: 4px 0 8px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.4rem;
-  line-height: 1.2;
+.steps::before {
+  content: "";
+  position: absolute;
+  inset: 25% 18%;
+  background: linear-gradient(#e4edfb, #8baad0);
+  clip-path: polygon(0 0, 5% 0, 50% 44%, 95% 0, 100% 0, 100% 6%, 55% 50%, 100% 94%, 100% 100%, 95% 100%, 50% 56%, 5% 100%, 0 100%, 0 94%, 45% 50%, 0 6%);
 }
 
-.steps p {
-  margin: auto;
-  max-width: 32ch;
-  font-size: 1rem;
-  color: var(--text-muted);
+.steps li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 210px;
+  padding: 32px 12%;
 }
+
+.steps li:nth-child(1) { --top: #e68780; --base: #ae3936; --bottom: #792525; --rim: #f8b5b0; }
+.steps li:nth-child(2) { --top: #b1d370; --base: #51791f; --bottom: #355318; --rim: #d4eb9e; }
+.steps li:nth-child(3) { --top: #ae91cc; --base: #704895; --bottom: #452966; --rim: #d6beef; }
+.steps li:nth-child(4) { --top: #69c6d8; --base: #167489; --bottom: #10485f; --rim: #a4ebf9; }
+
+.steps h3 { margin: 0 0 8px; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.15; }
+.steps p { margin: 0; font-size: 1rem; line-height: 1.35; }
+.steps a { color: white; font-weight: bold; }
 
 .boards {
   max-width: none !important;
@@ -712,34 +739,23 @@ main > section {
   .countdown { justify-self: start; }
 }
 
-@media (max-width: 800px) {
-  .how h2 { position: static; transform: none; margin-bottom: 36px; }
-  .how br { display: none; }
-  .steps {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    text-align: left;
-    background: none;
+@media (max-width: 850px) {
+  .how h2 {
     position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: min(280px, 90%);
+    height: 132px;
+    margin: 0 auto 28px;
   }
-  .steps::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 14px;
-    border-left: 2px dashed var(--mist);
-  }
-  .steps li { position: relative; padding-left: 48px; }
-  .steps li::before {
-    content: "";
-    position: absolute;
-    left: 14px;
-    top: 30px;
-    width: 28px;
-    border-top: 2px dashed var(--mist);
-  }
-  .steps li:last-child::before { bottom: 0; background: var(--ground); }
-  .steps img { width: 66px; height: 60px; }
-  .steps p { max-width: none; }
+  .steps { gap: 28px 0; grid-template-columns: 48% 48%; }
+  .steps::before { inset: -36px 24% 24%; clip-path: none; background: linear-gradient(#a6c6eb 0 0) center / 14px 100% no-repeat, linear-gradient(#a6c6eb 0 0) center 40% / 100% 14px no-repeat, linear-gradient(#a6c6eb 0 0) bottom / 100% 14px no-repeat; }
+}
+
+@media (max-width: 640px) {
+  .steps { grid-template-columns: minmax(0, 390px); justify-content: center; }
+  .steps::before { inset: -32px calc(50% - 7px) 10%; background: #a6c6eb; }
 }
 
 @media (max-width: 560px) {
