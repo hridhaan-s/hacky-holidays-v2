@@ -1,9 +1,9 @@
 /* Hallmark · floor-fix only · theme: custom, existing Hacky Holidays v2 design kept · genre: playful · job: submit a holiday PCB */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the copy explains the grant more than it argues for gifting; left as is, scope was the Floor only */
 :root {
-  --sky-top: #171c47;
-  --ground: #12173b;
-  --ground-2: #1a2050;
+  --sky-top: #172f7b;
+  --ground: #13286a;
+  --ground-2: #1a3482;
   --ink: #1a1f4a;
   --frost: #c9d4f5;
   --mist: #7d8cc4;
@@ -109,6 +109,8 @@ h2 {
     var(--sky-top) url("images/holiday-bg.webp") center / cover no-repeat;
 }
 
+.hero-copy { max-width: 600px; }
+
 .hero-inner {
   position: relative;
   z-index: 3;
@@ -213,8 +215,10 @@ h2 {
 
 .tagline {
   text-shadow: 0 1px 3px var(--shadow-ink);
-  margin: 22px 0 0;
+  margin: 22px auto 0;
   max-width: 32ch;
+  text-align: center;
+  text-wrap: balance;
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   font-weight: 700;
   line-height: 1.4;
@@ -226,6 +230,7 @@ h2 {
 .actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   margin-top: 30px;
 }
