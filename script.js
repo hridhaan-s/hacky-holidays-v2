@@ -18,7 +18,10 @@ const rope = document.querySelector(".rope");
 function drawRope() {
   const wrap = rope.parentElement;
   const width = wrap.scrollWidth;
-  const pins = [...wrap.querySelectorAll(".ornaments li")].map(li => li.offsetLeft + li.offsetWidth / 2);
+  const pins = [...wrap.querySelectorAll(".ornaments li")].map(li => {
+    const pin = parseFloat(li.style.getPropertyValue("--pin")) || 50;
+    return li.offsetLeft + li.offsetWidth / 2 + (pin - 50) / 100 * li.querySelector("img").offsetWidth;
+  });
   const y = 6;
   const points = [-20, ...pins, width + 20];
   let d = `M${points[0]} ${y - 4}`;
@@ -71,42 +74,65 @@ if (hang) {
     }
   }
 
-  function step() {
-    const now = performance.now();
+  const tick = 1000 / 60;
+  let last = performance.now(), owed = 0;
+
+  let drawn = null;
+
+  function simulate(now) {
+    drawn = { x: pos.x, y: pos.y, angle };
     if (held) {
       prev = { ...pos };
-      pos = { x: held.x, y: held.y };
+      pos.x += (held.x - pos.x) * .28;
+      pos.y += (held.y - pos.y) * .28;
     } else {
-      const vx = (pos.x - prev.x) * .992;
-      const vy = (pos.y - prev.y) * .992;
+      const vx = (pos.x - prev.x) * .996;
+      const vy = (pos.y - prev.y) * .996;
       prev = { ...pos };
       pos.x += vx;
-      pos.y += vy + .55;
-      if (!calm && now - lastMove > 2500) pos.x += Math.sin(now / 1700) * .04;
+      pos.y += vy + .1;
+      if (!calm && now - lastMove > 2500) pos.x += Math.sin(now / 2600) * .012;
     }
 
     const dx = pos.x - anchor.x;
     const dy = pos.y - anchor.y;
     const dist = Math.hypot(dx, dy);
     if (dist > length) {
-      pos.x = anchor.x + dx / dist * length;
-      pos.y = anchor.y + dy / dist * length;
+      const pull = (dist - length) * .45 / dist;
+      pos.x -= dx * pull;
+      pos.y -= dy * pull;
     }
 
     const target = -Math.atan2(pos.x - anchor.x, pos.y - anchor.y);
     if (dist >= length - .5) {
       let diff = target - angle;
       diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-      spin += diff * .18;
+      spin += diff * .035;
     }
-    spin *= .82;
+    spin *= .93;
     angle += spin;
+  }
+
+  function step() {
+    const now = performance.now();
+    owed = Math.min(owed + now - last, 100);
+    last = now;
+    while (owed >= tick) {
+      simulate(now);
+      owed -= tick;
+    }
+
+    const from = drawn || { x: pos.x, y: pos.y, angle };
+    const mix = owed / tick;
+    const x = from.x + (pos.x - from.x) * mix;
+    const y = from.y + (pos.y - from.y) * mix;
+    const turn = from.angle + (angle - from.angle) * mix;
 
     line.setAttribute("x1", anchor.x);
     line.setAttribute("y1", anchor.y);
-    line.setAttribute("x2", pos.x);
-    line.setAttribute("y2", pos.y);
-    bob.style.transform = `translate(${pos.x - rest.x}px, ${pos.y - rest.y}px) rotate(${angle}rad)`;
+    line.setAttribute("x2", x);
+    line.setAttribute("y2", y);
+    bob.style.transform = `translate(${x - rest.x}px, ${y - rest.y}px) rotate(${turn}rad)`;
     requestAnimationFrame(step);
   }
 
@@ -143,6 +169,7 @@ if (hang) {
   if (boardImage.complete) start(); else boardImage.addEventListener("load", start);
   addEventListener("resize", () => {
     pos = null;
+    drawn = null;
     measure();
   });
 }
@@ -223,4 +250,14 @@ if (countdown) {
   };
   const timer = setInterval(tick, 1000);
   tick();
+}
+
+const how = document.querySelector(".how");
+if (how && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  how.classList.add("pre");
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries[0].isIntersecting) return;
+    how.classList.replace("pre", "in");
+    watcher.disconnect();
+  }, { threshold: 0.3 }).observe(how);
 }

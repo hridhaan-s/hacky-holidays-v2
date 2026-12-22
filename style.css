@@ -310,6 +310,7 @@ h2 {
 .hanging .bob {
   position: relative;
   transform-origin: 50% 3.8%;
+  will-change: transform;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -504,6 +505,34 @@ main > section {
   counter-increment: step;
 }
 
+.steps li { transition: rotate .25s var(--ease), translate .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease); }
+
+@media (hover: hover) {
+  .steps li:hover {
+    rotate: 0deg;
+    translate: 0 -5px;
+    border-color: var(--c);
+    box-shadow: 0 10px 0 var(--shadow-ink);
+  }
+}
+
+.how.pre li, .how.pre .links { opacity: 0; }
+
+.how.in li {
+  animation: step-in .55s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 140ms);
+}
+
+.how.in .links { animation: links-in .6s ease-out .55s backwards; }
+
+@keyframes step-in {
+  from { opacity: 0; translate: 0 22px; scale: .94; }
+}
+
+@keyframes links-in {
+  from { opacity: 0; }
+}
+
 .steps li::before {
   content: counter(step);
   grid-row: span 2;
@@ -513,10 +542,10 @@ main > section {
 
 .steps li:nth-child(odd) { grid-column: 1; }
 .steps li:nth-child(even) { grid-column: 3; }
-.steps li:nth-child(1) { --c: var(--red); rotate: -1deg; }
-.steps li:nth-child(2) { --c: var(--green); rotate: .8deg; }
-.steps li:nth-child(3) { --c: var(--gold); rotate: .8deg; }
-.steps li:nth-child(4) { --c: var(--frost); rotate: -1deg; }
+.steps li:nth-child(1) { --i: 0; --c: var(--red); rotate: -1deg; }
+.steps li:nth-child(2) { --i: 1; --c: var(--green); rotate: .8deg; }
+.steps li:nth-child(3) { --i: 2; --c: var(--gold); rotate: .8deg; }
+.steps li:nth-child(4) { --i: 3; --c: var(--frost); rotate: -1deg; }
 
 .steps h3 {
   margin: 0 0 6px;
@@ -592,10 +621,12 @@ main > section {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(30px, 5vw, 70px);
-  min-width: 1100px;
+  --s: clamp(.62px, .076vw, 1px);
+  gap: calc(60 * var(--s));
+  width: max-content;
+  min-width: 100%;
   margin: 0;
-  padding: 6px 40px 30px;
+  padding: 6px calc(40 * var(--s)) 30px;
   list-style: none;
 }
 
@@ -603,7 +634,8 @@ main > section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform-origin: 50% 0;
+  --off: calc((var(--pin, 50) - 50) / 100 * var(--w) * var(--s));
+  transform-origin: calc(50% + var(--off)) 0;
   transform: rotate(var(--tilt));
   transition: transform .5s var(--ease);
 }
@@ -612,13 +644,14 @@ main > section {
 
 .ornaments .thread {
   width: 2px;
-  height: calc(40px + var(--drop));
+  height: calc((40 + var(--drop)) * var(--s));
+  translate: var(--off);
   background: repeating-linear-gradient(var(--twine) 0 4px, var(--twine-dark) 4px 6px);
 }
 
 .ornaments img {
   display: block;
-  width: var(--w);
+  width: calc(var(--w) * var(--s));
   height: auto;
   filter: drop-shadow(0 14px 18px var(--shadow-deep));
 }
@@ -738,16 +771,18 @@ main > section {
 .credit span { color: var(--red); }
 
 @media (max-width: 900px) {
-  .hero {
-    background:
-      linear-gradient(to top, var(--ground), transparent 18%) bottom / 100% 56.25vw no-repeat,
-      linear-gradient(var(--sky-top), transparent 23%) bottom / 100% 56.25vw no-repeat,
-      var(--sky-top) url("images/holiday-bg.png") center bottom / 100% auto no-repeat;
-  }
+  .hero { background: linear-gradient(var(--sky-top), var(--ground)); }
 
   .hero-inner {
     grid-template-columns: minmax(0, 1fr);
-    padding: 110px 6vw 56.25vw;
+    min-height: 0;
+    padding: 110px 6vw 96px;
+  }
+
+  .credit {
+    inset-inline: 6vw;
+    bottom: 22px;
+    text-shadow: none;
   }
 
   .hanging { display: none; }
@@ -760,7 +795,7 @@ main > section {
   .countdown { justify-self: start; }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 980px) {
   .how { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .how h2 {
     grid-area: auto / 1 / auto / -1;
@@ -786,7 +821,7 @@ main > section {
   .cd-time { font-size: 1.7rem; }
   .flag img { width: 108px; }
   .hero-inner { padding-top: 100px; }
-  .credit { inset-inline: 6vw; bottom: 12px; font-size: .95rem; }
+  .credit { font-size: .95rem; }
   .tag-big { font-size: 1.2rem; }
 }
 
@@ -1024,7 +1059,7 @@ main > section {
   html { scroll-behavior: auto; }
   .snow i { animation: none; }
   .snow { display: none; }
-  .ornaments li, .tag { transition: none; }
+  .ornaments li, .tag, .steps li { transition: none; }
   .board { animation: none; }
   .board-inner, .board.is-tilting .board-inner { transition: none; }
 }
