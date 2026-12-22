@@ -280,6 +280,7 @@ function setRot(on) {
   document.body.classList.toggle("rot", on);
   rotToggle.setAttribute("aria-pressed", on);
   if (!on) {
+    if (location.pathname === "/rot") history.replaceState(null, "", "/");
     rotParts.forEach(part => part.remove());
     rotLineAudio.pause();
     rotMusic.pause();
@@ -314,31 +315,48 @@ function setRot(on) {
   player.className = "rot-player";
   const song = document.createElement("strong");
   song.textContent = "Nothing Beats a Jet2 Holiday (karaoke)";
-  player.append("now playing", song);
+  const status = document.createElement("span");
+  status.textContent = "loading audio";
+  player.append(status, song);
   rotParts = [lights, sparkle, banner, player];
   document.body.append(...rotParts);
 
   const line = rotLineAudio = new Audio("/audio/hacky-line.mp3");
-  const music = rotMusic = new Audio("/audio/local/jet2-karaoke.m4a");
+  const music = rotMusic = new Audio("/audio/jet2-karaoke.m4a");
   music.loop = true;
   let said = false;
   const say = () => {
     said = true;
-    music.volume = .65;
+    music.volume = .4;
     line.currentTime = 0;
     line.play().catch(() => { music.volume = 1; });
   };
   line.addEventListener("ended", () => { music.volume = 1; });
   music.addEventListener("timeupdate", () => {
+    if (!player.isConnected) return;
     if (music.currentTime < rotCut) said = false;
     else if (!said) say();
   });
   music.addEventListener("error", () => {
+    if (!player.isConnected) return;
     player.remove();
     say();
     rotTimers.push(setInterval(say, 17000));
   });
-  music.play().catch(() => {});
+  const play = document.createElement("button");
+  play.type = "button";
+  play.className = "tag tag-primary";
+  play.textContent = "Play sound (B)";
+  const start = async () => {
+    try {
+      await music.play();
+      status.textContent = "now playing";
+    } catch (error) {
+      if (error.name === "NotAllowedError") status.replaceChildren(play);
+    }
+  };
+  play.addEventListener("click", start);
+  start();
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ball = document.createElement("div");
@@ -365,4 +383,14 @@ function setRot(on) {
   rotTimers.push(setInterval(party, 4500));
 }
 
-if (rotToggle) rotToggle.addEventListener("click", () => setRot(!document.body.classList.contains("rot")));
+if (rotToggle) {
+  rotToggle.addEventListener("click", () => {
+    const play = document.querySelector(".rot-player button");
+    if (play) play.click();
+    else setRot(!document.body.classList.contains("rot"));
+  });
+  if (location.search === "?rot" || /^\/rot\/?$/.test(location.pathname)) {
+    history.replaceState(null, "", "/rot");
+    setRot(true);
+  }
+}
