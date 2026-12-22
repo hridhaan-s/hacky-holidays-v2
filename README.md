@@ -15,7 +15,7 @@ Live at **https://hacky-holidays-v2.vercel.app**
 ```
 index.html        the main page
 guide/            the KiCad guide (moved over from the v1 site)
-guide/ornament/   the Lighting PCB Ornament guide (Advent Day 6, styled as its own page)
+guide/ornament/   the Lighting PCB Ornament guide (Advent Day 6, Hacky Holidays themed)
 submit/           the submission form, full screen (Fillout)
 style.css         styles for every page
 script.js         the logo flip, the snowflake and the countdown
@@ -49,7 +49,7 @@ Pushing to GitHub doesn't redeploy by itself (yet).
 - **Deadline:** the `data-deadline` attribute on `.countdown` in `index.html`, plus the date in the FAQ.
 - **Form:** `submit/index.html` holds the Fillout embed. Swap the `data-fillout-id` to point at a different form.
 - **Guide:** `guide/index.html`. The text is the original v1 guide, so the "Submissions & manufacturing" section still describes the old process.
-- **Ornament guide:** `guide/ornament/index.html` (text), `ornament.css` (styles), `ornament.js` (scroll highlight), with images in `guide/ornament/images/` and fonts in `guide/ornament/fonts/`. Edit the HTML directly; it's one long page with a section per `id="guide-N"`.
+- **Ornament guide:** `guide/ornament/index.html` (text), `ornament.css` (styles, themed with the site's navy/gold/red palette and DynaPuff/Nunito fonts), `ornament.js` (scroll highlight), with images in `guide/ornament/images/`. Edit the HTML directly; it's one long page with a section per `id="guide-N"`.
 
 ## Credits
 
