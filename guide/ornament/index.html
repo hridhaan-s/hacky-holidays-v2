@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ornament.css?v=15">
+<link rel="stylesheet" href="ornament.css?v=16">
 </head>
 <body class="ornament-page">
 
@@ -55,7 +55,6 @@
           </div>
           <img class="mission-image" src="images/overview-hero.png" alt="A star-shaped PCB ornament with a 555 timer and LEDs" width="704" height="687">
         </div>
-        <p class="mission-author">by <img src="images/overview-avatar.png" alt="" width="512" height="512"> @Taran the Idiot</p>
       </div>
 
       <div class="mission-row">
@@ -80,7 +79,7 @@
     <!-- ===== Section 1: Introduction ===== -->
     <section class="guide-card guide" id="guide-1">
     <h2 class="section-title">Introduction</h2>
-    <p>Guide made by @Taran the Idiot, adapted from <a target="_blank" rel="noopener" href="https://blueprint.hackclub.com/starter-projects/blinky">this</a> guide by @Tanuki</p>
+    <p>Adapted from <a target="_blank" rel="noopener" href="https://blueprint.hackclub.com/starter-projects/blinky">this</a> guide by @Tanuki</p>
     <p>Hihi, Today we shall be making an Ornament with a pcb. For this tutorial we will be making an LED chaser but you can really do anything that seems cool.</p>
     <h3 id="part-1-1">What We Will Build</h3>
     <p>We will all build this LED chaser which blinks 10 LEDs in a variable speed sequence.</p>
@@ -115,7 +114,13 @@
     <p>If you haven’t already, you should download <a target="_blank" rel="noopener" href="https://www.kicad.org/">KiCad</a> (or make sure you're on the latest version) and create an account on <a target="_blank" rel="noopener" href="https://github.com/">GitHub</a>. KiCad is what you will use to design the PCB and GitHub is where you will publish it.</p>
     <h3 id="part-3-2">Creating Your GitHub Repo</h3>
     <p>Create a repository on <a target="_blank" rel="noopener" href="https://github.com">Github.com</a> (you may need to create an account). Click on your profile picture&gt;repositories then click the green button to make it.</p>
-    <p><img src="images/fig-07.png" alt="image" width="2938" height="466"></p>
+    <p><span class="private-shot">
+      <img src="images/fig-07.png" alt="GitHub Repositories tab with the green New button" width="2938" height="466">
+      <span aria-hidden="true" style="inset: 7.082% 77.127% 84.120% 15.691%"></span>
+      <span aria-hidden="true" style="inset: 30.472% 85.534% 60.515% 6.807%"></span>
+      <span aria-hidden="true" style="inset: 25.751% 0.613% 55.579% 96.460%"></span>
+      <span aria-hidden="true" style="inset: 78.970% 73.860% 0.000% 10.551%"></span>
+    </span></p>
     <p>You need to</p>
     <ul>
     <li><strong>Name it</strong> - I named it Christmas ornament but you can do whatever</li>
@@ -123,13 +128,20 @@
     <li><strong>Make it public</strong> - Very important, it is a bit annoying to make it public later if you start out private.</li>
     <li><strong>Enable  a README</strong> so others can see what you made</li>
     </ul>
-    <p><img src="images/fig-08.png" alt="image" width="1670" height="1278"></p>
+    <p><span class="private-shot">
+      <img src="images/fig-08.png" alt="GitHub settings for a new public repository" width="1670" height="1278">
+      <span aria-hidden="true" style="inset: 25.352% 72.156% 70.814% 11.557%"></span>
+    </span></p>
     <h3 id="part-3-3">Create Your Project on KiCad</h3>
     <p>Create a new KiCad project by going:
     <code>File -&gt; new project, and choosing your name/folder for the project</code>. Use the default template when it asks you about which one to use.</p>
     <p><img src="images/fig-09.png" alt="image" width="812" height="306"></p>
     <p>Make sure the tick box at the bottom is ticked, otherwise the pcb files will spawn in your documents folder or wherever you decided to make it.</p>
-    <p><img src="images/fig-10.png" alt="image" width="1782" height="770"></p>
+    <p><span class="private-shot">
+      <img src="images/fig-10.png" alt="Saving the ornament project in KiCad" width="1782" height="770">
+      <span aria-hidden="true" style="inset: 32.857% 86.195% 62.208% 5.892%"></span>
+      <span aria-hidden="true" style="inset: 41.299% 43.042% 53.766% 49.158%"></span>
+    </span></p>
     <p>After that, double click your schematic (the kicad_sch file) to start working on your design. PCB's essentially have 2 main parts, the schematic, and the actual PCB layout.</p>
     <p><img src="images/fig-11.png" alt="image" width="1914" height="1316"></p>
     <p>The schematic is basically a wiring diagram that shows how everything will connect, but not exactly where the components will be placed or how thick your traces (=copper connections that carry electricity) are.</p>
@@ -286,7 +298,10 @@
     <li>Converted the image into a DXF file using an image-to-DXF converter(<a target="_blank" rel="noopener" href="https://convertio.co/png-dxf/">like this one</a>).</li>
     <li>Imported the DXF file into KiCad with file&gt;import&gt;graphics. Make sure that you have the layer selected as edge.cuts or else it will make it on a random layer where you dont want it.</li>
     </ol>
-    <p><img src="images/fig-30.png" alt="image" width="894" height="728"></p>
+    <p><span class="private-shot">
+      <img src="images/fig-30.png" alt="Importing the ornament outline onto Edge.Cuts" width="894" height="728">
+      <span aria-hidden="true" style="inset: 12.088% 62.640% 83.104% 22.483%"></span>
+    </span></p>
     <ol start="4">
     <li>Created a 100x100 mm box as a reference. You can set the size by right clicking the rectangle after you make it and selecting properties, then set the width and height to be 100mm each</li>
     </ol>
@@ -336,7 +351,10 @@
     <p>Then click on your library and click the new footprint button.</p>
     <p><img src="images/fig-39.png" alt="image" width="460" height="188"></p>
     <p>You should be put onto a page that looks something like this:</p>
-    <p><img src="images/fig-40.png" alt="image" width="2578" height="1478"></p>
+    <p><span class="private-shot">
+      <img src="images/fig-40.png" alt="KiCad Footprint Editor with the pad tool on the right" width="2578" height="1478">
+      <span aria-hidden="true" style="inset: 1.894% 54.383% 95.805% 38.363%"></span>
+    </span></p>
     <p>Now add a pad by clicking the yellow circle on the sidebar. A pad what we call the connection spots for each separate pin on a part.</p>
     <p>You should now have something like this, if its not this exact pad, thats perfectly fine since we will now go through how to change it.</p>
     <p><img src="images/fig-41.png" alt="image" width="730" height="534"></p>
@@ -355,7 +373,10 @@
     <p>To add art, just select the “Top Silkscreen Layer” or “Bottom Silkscreen Layer” in the sidebars. Then you use the kicad image converter to add custom art.</p>
     <p><img src="images/fig-45.png" alt="" width="886" height="690"></p>
     <p>To use the Image converter, just load an image and it will give you a bunch of options to play around with it. Since we only have 1 colour on our silkscreen layer, we should use the black and white option. We can then use the scale to make sure that the image is the correct size and not nearly 4x the ize of the board(like it is in the ss). You can also lay around with the b/w threshold to adjust which parts are black and which are white in the image.</p>
-    <p><img src="images/fig-46.png" alt="image" width="2934" height="1694"></p>
+    <p><span class="private-shot">
+      <img src="images/fig-46.png" alt="KiCad Image Converter with the black and white preview" width="2934" height="1694">
+      <span aria-hidden="true" style="inset: 98.111% 93.217% 0.295% 2.795%"></span>
+    </span></p>
     <p>Once you do that, make sure to set the export as kicad_mod and the layer to f.silkscreen.</p>
     <p><img src="images/fig-47.png" alt="image" width="584" height="494"></p>
     <p>Then you can copy to clipboard and paste it in to your board. Or if you want to use it in a bunch of your future boards, click export to file and it will give you a kicad footprint to use it in other designs.</p>
