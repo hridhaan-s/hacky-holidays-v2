@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/hackyholidayslogo.webp" alt="Hacky Holidays v2" width="420">
+  <img src="images/hackyholidayslogo-v2.webp" alt="Hacky Holidays v2" width="420">
 </p>
 
 # Hacky Holidays v2
